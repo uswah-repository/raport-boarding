@@ -874,6 +874,9 @@
                                 </select>
                             </div>
 
+                            <div id="autosave-grades-indicator"
+                                class="hidden text-[11px] font-semibold px-2.5 py-1.5 rounded-xl transition"></div>
+
                             <button onclick="saveAllGrades()"
                                 class="bg-[#203c4c] hover:bg-[#2b4c5e] text-white px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-xs">
                                 <i class="fa-solid fa-cloud-arrow-up text-emerald-300"></i>
@@ -934,7 +937,8 @@
                             </button>
                         </div>
 
-                        <textarea id="input-catatan-wali" rows="3" oninput="autoResizeTextarea(this)"
+                        <textarea id="input-catatan-wali" rows="3"
+                            oninput="autoResizeTextarea(this); triggerAutoSaveGrades();"
                             class="w-full text-xs sm:text-[13px] p-3.5 rounded-xl border border-slate-200/90 text-slate-800 bg-slate-50/50 hover:bg-white focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#203c4c]/20 focus:border-[#203c4c] leading-relaxed resize-none overflow-hidden transition shadow-inner"
                             placeholder="Tuliskan catatan evaluasi akhlak, ibadah, dan kedisiplinan santri..."></textarea>
 
@@ -1440,11 +1444,12 @@
         class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-md rounded-2xl p-6 shadow-2xl border border-slate-200">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="font-bold text-base text-slate-800">Tambah Santri Baru</h3>
+                <h3 id="modal-santri-title" class="font-bold text-base text-slate-800">Tambah Santri Baru</h3>
                 <button onclick="closeModalTambahSantri()" class="text-slate-400 hover:text-slate-600">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
+            <input type="hidden" id="santri-edit-id" value="">
             <div class="space-y-3.5 text-xs">
                 <div>
                     <label class="block font-medium text-slate-600 mb-1">Nama Lengkap Santri <span
@@ -1466,7 +1471,7 @@
             <div class="mt-6 flex justify-end gap-2.5">
                 <button onclick="closeModalTambahSantri()"
                     class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-100">Batal</button>
-                <button onclick="submitNewSantri()"
+                <button id="btn-submit-santri" onclick="submitNewSantri()"
                     class="px-5 py-2 rounded-xl text-xs font-semibold bg-[#1c3847] text-white hover:bg-[#254556]">Simpan
                     Santri</button>
             </div>
@@ -1682,7 +1687,7 @@
     <script>
         // ================= KONFIGURASI KONEKSI DATABASE & DEPLOYMENT =================
         const IS_PREVIEW = false; // set true jika ingin mode simulasi (preview canvas) tanpa connect ke sheets
-        const GAS_URL = 'https://script.google.com/macros/s/AKfycbzuklLDO_DmYRsh6ZwvFyBs8snK4ZH0HF_dEwdGAHmB-1SvbDYmIUp3MEH6e7crmYiVDQ/exec';
+        const GAS_URL = 'https://script.google.com/macros/s/AKfycbyLGHeOX6_P-b1KTN4r07SqXTNZiKR2m4kXB3_n99Q2oz9FT-_lbbAGeqiO4V1SsVNoBw/exec';
 
         // Data Cadangan Default (Fallback & Inisialisasi Instan)
         const defaultSettings = {
@@ -1872,7 +1877,8 @@
                         .catch(getErr => {
                             console.warn('[GAS Bridge] GET apiGetInitialData gagal, mencoba via POST:', getErr);
                             // Fallback ke POST jika GET terhambat
-                            fetch(GAS_URL, {
+                            const postFallbackUrl = GAS_URL + (GAS_URL.includes('?') ? '&' : '?') + 'action=apiGetInitialData';
+                            fetch(postFallbackUrl, {
                                 method: 'POST',
                                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                                 body: JSON.stringify({ functionName, action: functionName, args: args || [] })
@@ -1893,7 +1899,8 @@
                 }
 
                 // Untuk operasi simpan/perubahan data (POST dengan text/plain untuk bypass CORS preflight OPTIONS di GAS)
-                fetch(GAS_URL, {
+                const postUrl = GAS_URL + (GAS_URL.includes('?') ? '&' : '?') + 'action=' + encodeURIComponent(functionName);
+                fetch(postUrl, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'text/plain;charset=utf-8'
@@ -2764,6 +2771,14 @@
 
         // NAVIGASI TAB
         function switchTab(tabId) {
+            // Pastikan data autosave terkirim sebelum berpindah tab
+            if (typeof autoSaveGradesTimer !== 'undefined' && autoSaveGradesTimer) {
+                flushSaveGrades();
+            }
+            if (typeof autoSaveSettingsTimer !== 'undefined' && autoSaveSettingsTimer) {
+                flushSaveSettings();
+            }
+
             // Proteksi: Fitur Kelola Akun Guru hanya ada dalam akun admin saja
             if (tabId === 'guru' && !isCurrentUserAdmin()) {
                 showToast('Akses ditolak. Fitur Kelola Akun Guru hanya dapat diakses oleh Administrator.');
@@ -2862,6 +2877,9 @@
         }
 
         function changeActiveStudent(id) {
+            if (typeof autoSaveGradesTimer !== 'undefined' && autoSaveGradesTimer) {
+                flushSaveGrades();
+            }
             activeStudentId = id;
             const sel1 = document.getElementById('select-santri-input');
             const sel2 = document.getElementById('select-santri-cetak');
@@ -2999,6 +3017,9 @@
             <button onclick="changeActiveStudent('${s.id}'); switchTab('input-nilai')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs" title="Input Nilai">
               <i class="fa-solid fa-pen-to-square"></i>
             </button>
+            <button onclick="openModalEditSantri('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold text-xs" title="Edit Identitas Santri">
+              <i class="fa-solid fa-user-pen"></i>
+            </button>
             <button onclick="cetakRaporPrint('${s.id}')" class="px-3 py-1.5 rounded-lg bg-[#203c4c] hover:bg-[#2b4c5e] text-white font-semibold text-xs" title="Cetak Rapor">
               <i class="fa-solid fa-print text-emerald-300"></i> Cetak F4
             </button>
@@ -3012,8 +3033,30 @@
         }
 
         function openModalTambahSantri() {
+            const editIdEl = document.getElementById('santri-edit-id');
+            if (editIdEl) editIdEl.value = '';
+            const titleEl = document.getElementById('modal-santri-title');
+            if (titleEl) titleEl.innerText = 'Tambah Santri Baru';
+            const btnEl = document.getElementById('btn-submit-santri');
+            if (btnEl) btnEl.innerText = 'Simpan Santri';
             document.getElementById('new-santri-nama').value = '';
+            document.getElementById('new-santri-kelas').value = 'X | SMA Teladan';
             document.getElementById('new-santri-nis').value = '';
+            document.getElementById('modal-tambah-santri').classList.remove('hidden');
+        }
+
+        function openModalEditSantri(id) {
+            const s = santriData.find(item => item.id === id);
+            if (!s) return;
+            const editIdEl = document.getElementById('santri-edit-id');
+            if (editIdEl) editIdEl.value = id;
+            const titleEl = document.getElementById('modal-santri-title');
+            if (titleEl) titleEl.innerText = `Edit Data Santri: ${s.nama}`;
+            const btnEl = document.getElementById('btn-submit-santri');
+            if (btnEl) btnEl.innerText = 'Simpan Perubahan';
+            document.getElementById('new-santri-nama').value = s.nama || '';
+            document.getElementById('new-santri-kelas').value = s.kelas || '';
+            document.getElementById('new-santri-nis').value = s.nis || '';
             document.getElementById('modal-tambah-santri').classList.remove('hidden');
         }
 
@@ -3022,6 +3065,8 @@
         }
 
         function submitNewSantri() {
+            const editIdEl = document.getElementById('santri-edit-id');
+            const editId = editIdEl ? editIdEl.value : '';
             const nama = document.getElementById('new-santri-nama').value.trim();
             const kelas = document.getElementById('new-santri-kelas').value.trim() || 'X | SMA Teladan';
             const nis = document.getElementById('new-santri-nis').value.trim() || String(Math.floor(100000 + Math.random() * 900000));
@@ -3029,6 +3074,24 @@
             if (!nama) {
                 showToast('Nama santri wajib diisi!');
                 return;
+            }
+
+            if (editId) {
+                const s = santriData.find(item => item.id === editId);
+                if (s) {
+                    s.nama = nama;
+                    s.kelas = kelas;
+                    s.nis = nis;
+                    closeModalTambahSantri();
+                    populateStudentDropdowns();
+                    renderSantriTable();
+                    renderDashboardStats();
+                    renderCetakRapor();
+                    callServer('apiSaveSantri', [s], () => {
+                        showToast(`Data santri "${nama}" diperbarui di Google Sheets!`);
+                    });
+                    return;
+                }
             }
 
             const newId = 'santri_' + Date.now();
@@ -3228,6 +3291,7 @@
             if (sub && txt) {
                 txt.value = sub.deskripsiDefault;
                 autoResizeTextarea(txt);
+                triggerAutoSaveGrades();
                 showToast('Template deskripsi dimuat.');
             }
         }
@@ -3237,8 +3301,108 @@
             if (txt) {
                 txt.value = "Alhamdulillah ananda mampu mengikuti kegiatan dan pembelajaran boarding dengan baik. Mohon pendampingan Bapak dan Ibu untuk muroja'ah di rumah.";
                 autoResizeTextarea(txt);
+                triggerAutoSaveGrades();
                 showToast('Template catatan dimuat.');
             }
+        }
+
+        // ==========================================
+        // AUTO-SAVE REAL-TIME KE DATABASE CLOUD
+        // ==========================================
+        let autoSaveGradesTimer = null;
+        let isSavingGrades = false;
+
+        function updateAutoSaveGradesIndicator(status) {
+            const ind = document.getElementById('autosave-grades-indicator');
+            if (!ind) return;
+            if (status === 'saving') {
+                ind.classList.remove('hidden');
+                ind.className = 'text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center gap-1.5 shadow-2xs transition';
+                ind.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i><span>Menyimpan otomatis...</span>';
+            } else if (status === 'saved') {
+                ind.classList.remove('hidden');
+                ind.className = 'text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5 shadow-2xs transition';
+                ind.innerHTML = '<i class="fa-solid fa-cloud-arrow-up text-emerald-600"></i><span>Tersimpan di Sheets</span>';
+                setTimeout(() => {
+                    if (ind && !autoSaveGradesTimer && !isSavingGrades) {
+                        ind.classList.add('hidden');
+                    }
+                }, 3000);
+            } else if (status === 'error') {
+                ind.classList.remove('hidden');
+                ind.className = 'text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1.5 shadow-2xs transition';
+                ind.innerHTML = '<i class="fa-solid fa-circle-exclamation text-rose-600"></i><span>Gagal simpan</span>';
+            } else {
+                ind.classList.add('hidden');
+            }
+        }
+
+        function syncCurrentGradesFromDOM() {
+            const currentSantri = getActiveStudent();
+            if (!currentSantri) return null;
+            if (!currentSantri.nilai) currentSantri.nilai = {};
+
+            const gradesObj = {};
+            subjects.forEach(sub => {
+                const elAktif = document.getElementById('aktif-' + sub.id);
+                const elNilai = document.getElementById('nilai-' + sub.id);
+                const elPred = document.getElementById('predikat-' + sub.id);
+                const elDesk = document.getElementById('deskripsi-' + sub.id);
+
+                if (elAktif && elNilai) {
+                    gradesObj[sub.id] = {
+                        nilai: elNilai.value !== '' ? parseFloat(elNilai.value) : '',
+                        predikat: elPred ? elPred.value : hitungPredikat(elNilai.value),
+                        deskripsi: elDesk ? elDesk.value : '',
+                        aktif: elAktif.checked
+                    };
+                    currentSantri.nilai[sub.id] = gradesObj[sub.id];
+                }
+            });
+
+            const inputCatatan = document.getElementById('input-catatan-wali');
+            if (inputCatatan) {
+                currentSantri.catatan = inputCatatan.value;
+            }
+
+            renderDashboardStats();
+            renderCetakRapor();
+            return { id: currentSantri.id, gradesObj, catatan: currentSantri.catatan };
+        }
+
+        function triggerAutoSaveGrades() {
+            syncCurrentGradesFromDOM();
+            updateAutoSaveGradesIndicator('saving');
+
+            if (autoSaveGradesTimer) clearTimeout(autoSaveGradesTimer);
+            autoSaveGradesTimer = setTimeout(() => {
+                flushSaveGrades();
+            }, 1200);
+        }
+
+        function flushSaveGrades(callback) {
+            if (autoSaveGradesTimer) {
+                clearTimeout(autoSaveGradesTimer);
+                autoSaveGradesTimer = null;
+            }
+            const data = syncCurrentGradesFromDOM();
+            if (!data || !data.id) {
+                if (callback) callback();
+                return;
+            }
+
+            isSavingGrades = true;
+            updateAutoSaveGradesIndicator('saving');
+            callServer('apiSaveGrades', [data.id, data.gradesObj, data.catatan], (res) => {
+                isSavingGrades = false;
+                updateAutoSaveGradesIndicator('saved');
+                renderSantriTable();
+                if (callback) callback(res);
+            }, (err) => {
+                isSavingGrades = false;
+                updateAutoSaveGradesIndicator('error');
+                if (callback) callback(err);
+            });
         }
 
         // INPUT NILAI
@@ -3271,7 +3435,7 @@
               <div class="w-full lg:w-64 shrink-0 pt-0.5">
                 <div class="flex items-start gap-3">
                   <input type="checkbox" id="aktif-${sub.id}" ${isAktif ? 'checked' : ''} 
-                         onchange="toggleMapelRowState('${sub.id}')"
+                         onchange="toggleMapelRowState('${sub.id}'); triggerAutoSaveGrades();"
                          class="mt-1 w-4 h-4 rounded text-[#203c4c] border-slate-300 focus:ring-[#203c4c] cursor-pointer">
                   <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-2">
@@ -3295,7 +3459,7 @@
                 <div class="w-20">
                   <label for="nilai-${sub.id}" class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1 text-center">Nilai</label>
                   <input type="number" id="nilai-${sub.id}" value="${item.nilai !== undefined && item.nilai !== null ? item.nilai : ''}" min="0" max="100" 
-                         oninput="updatePredikatLive('${sub.id}')"
+                         oninput="updatePredikatLive('${sub.id}'); triggerAutoSaveGrades();"
                          placeholder="0"
                          class="w-full text-center font-extrabold text-base py-1.5 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#203c4c]/20 focus:border-[#203c4c] transition shadow-2xs">
                 </div>
@@ -3321,7 +3485,7 @@
                   </button>
                 </div>
                 <textarea id="deskripsi-${sub.id}" 
-                          oninput="autoResizeTextarea(this)" 
+                          oninput="autoResizeTextarea(this); triggerAutoSaveGrades();" 
                           placeholder="Tuliskan capaian kompetensi santri untuk mata pelajaran ini..."
                           class="auto-resize-desc w-full text-xs sm:text-[13px] p-3 rounded-xl border border-slate-200/90 text-slate-800 bg-white hover:border-slate-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#203c4c]/20 focus:border-[#203c4c] leading-relaxed resize-none overflow-hidden transition shadow-2xs">${item.deskripsi || sub.deskripsiDefault || ''}</textarea>
               </div>
@@ -3339,35 +3503,7 @@
         }
 
         function saveAllGrades() {
-            const currentSantri = getActiveStudent();
-            if (!currentSantri.nilai) currentSantri.nilai = {};
-
-            const gradesObj = {};
-            subjects.forEach(sub => {
-                const elAktif = document.getElementById('aktif-' + sub.id);
-                const elNilai = document.getElementById('nilai-' + sub.id);
-                const elPred = document.getElementById('predikat-' + sub.id);
-                const elDesk = document.getElementById('deskripsi-' + sub.id);
-
-                if (elAktif && elNilai) {
-                    gradesObj[sub.id] = {
-                        nilai: elNilai.value !== '' ? parseFloat(elNilai.value) : '',
-                        predikat: elPred ? elPred.value : hitungPredikat(elNilai.value),
-                        deskripsi: elDesk ? elDesk.value : '',
-                        aktif: elAktif.checked
-                    };
-                    currentSantri.nilai[sub.id] = gradesObj[sub.id];
-                }
-            });
-
-            const catatan = document.getElementById('input-catatan-wali').value;
-            currentSantri.catatan = catatan;
-
-            renderCetakRapor();
-            renderSantriTable();
-            renderDashboardStats();
-
-            callServer('apiSaveGrades', [currentSantri.id, gradesObj, catatan], () => {
+            flushSaveGrades(() => {
                 showToast('Nilai santri berhasil disimpan ke Google Sheets!');
             });
         }
@@ -3572,8 +3708,59 @@
             });
         }
 
+        // ==========================================
+        // AUTO-SAVE PENGATURAN SEKOLAH
+        // ==========================================
+        let autoSaveSettingsTimer = null;
+
+        function updateSettingsFromDOM() {
+            const getVal = (id) => {
+                const el = document.getElementById(id);
+                return el ? el.value : '';
+            };
+            const j = getVal('setting-judul'); if (j) settings.judul = j;
+            const s = getVal('setting-nama-sekolah'); if (s) settings.namaSekolah = s;
+            const t = getVal('setting-tahun-ajaran'); if (t) settings.tahunAjaran = t;
+            const sem = getVal('setting-semester'); if (sem) settings.semester = sem;
+            const k = getVal('setting-kkm'); if (k) settings.kkm = parseFloat(k) || 75;
+            const kt = getVal('setting-kota-tanggal'); if (kt) settings.kotaTanggal = kt;
+            const pj = getVal('setting-nama-pj'); if (pj) settings.namaPJ = pj;
+            const npj = getVal('setting-niy-pj'); if (npj) settings.niyPJ = npj;
+            const ch = getVal('setting-nama-coach'); if (ch) settings.namaCoach = ch;
+            const nch = getVal('setting-niy-coach'); if (nch) settings.niyCoach = nch;
+
+            renderCetakRapor();
+            renderDashboardStats();
+        }
+
+        function triggerAutoSaveSettings() {
+            updateSettingsFromDOM();
+            if (autoSaveSettingsTimer) clearTimeout(autoSaveSettingsTimer);
+            autoSaveSettingsTimer = setTimeout(() => {
+                flushSaveSettings();
+            }, 1200);
+        }
+
+        function flushSaveSettings(callback) {
+            if (autoSaveSettingsTimer) {
+                clearTimeout(autoSaveSettingsTimer);
+                autoSaveSettingsTimer = null;
+            }
+            updateSettingsFromDOM();
+            callServer('apiSaveSettings', [settings], (res) => {
+                showToast('Pengaturan lembaga tersimpan ke Google Sheets.');
+                if (callback) callback(res);
+            }, (err) => {
+                if (callback) callback(err);
+            });
+        }
+
         // PENGATURAN SEKOLAH
         function saveSchoolSettings() {
+            if (autoSaveSettingsTimer) {
+                clearTimeout(autoSaveSettingsTimer);
+                autoSaveSettingsTimer = null;
+            }
             const btnBar = document.getElementById('btn-save-settings-bar');
             const btns = document.querySelectorAll('.btn-save-settings-action');
 
@@ -3586,20 +3773,7 @@
                 btnBar.innerHTML = '<i class="fa-solid fa-spinner animate-spin text-emerald-300"></i> <span>Menyimpan ke Cloud...</span>';
             }
 
-            settings.judul = document.getElementById('setting-judul').value;
-            settings.namaSekolah = document.getElementById('setting-nama-sekolah').value;
-            settings.tahunAjaran = document.getElementById('setting-tahun-ajaran').value;
-            settings.semester = document.getElementById('setting-semester').value;
-            settings.kkm = parseFloat(document.getElementById('setting-kkm').value) || 75;
-            settings.kotaTanggal = document.getElementById('setting-kota-tanggal').value;
-            settings.namaPJ = document.getElementById('setting-nama-pj').value;
-            settings.niyPJ = document.getElementById('setting-niy-pj').value;
-            settings.namaCoach = document.getElementById('setting-nama-coach').value;
-            settings.niyCoach = document.getElementById('setting-niy-coach').value;
-
-            // Langsung perbarui lembar cetak F4 & dashboard secara real-time
-            renderCetakRapor();
-            renderDashboardStats();
+            updateSettingsFromDOM();
 
             callServer('apiSaveSettings', [settings], () => {
                 btns.forEach(b => {
@@ -3654,6 +3828,29 @@
             renderPhotoSettingsUI();
             renderGuruTable();
             updateAccountsDropdown();
+
+            // Pasang pendengar autosave real-time pada seluruh input pengaturan sekolah
+            ['setting-judul', 'setting-nama-sekolah', 'setting-tahun-ajaran', 'setting-semester',
+                'setting-kkm', 'setting-kota-tanggal', 'setting-nama-pj', 'setting-niy-pj',
+                'setting-nama-coach', 'setting-niy-coach'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.addEventListener('input', triggerAutoSaveSettings);
+                        el.addEventListener('change', triggerAutoSaveSettings);
+                    }
+                });
+
+            // Pasang pendengar autosave pada catatan wali santri
+            const elCatatan = document.getElementById('input-catatan-wali');
+            if (elCatatan) {
+                elCatatan.addEventListener('input', triggerAutoSaveGrades);
+            }
+
+            // Simpan sebelum halaman ditutup atau di-refresh
+            window.addEventListener('beforeunload', () => {
+                if (autoSaveGradesTimer) flushSaveGrades();
+                if (autoSaveSettingsTimer) flushSaveSettings();
+            });
 
             // Pulihkan sesi login jika halaman di-refresh (tidak otomatis keluar, cek batas 5 menit)
             const hasRestored = checkAndRestoreUserSession();
