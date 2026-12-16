@@ -120,8 +120,8 @@
                 -webkit-box-shadow: none !important;
                 border: none !important;
                 box-sizing: border-box !important;
-                /* Batas atas lembar cetak 4 cm (40mm) */
-                padding: 40mm 15mm 12mm 15mm !important;
+                /* Batas atas lembar cetak 2 cm (20mm) */
+                padding: 20mm 15mm 12mm 15mm !important;
                 margin: 0 auto !important;
                 background: #ffffff !important;
                 background-color: #ffffff !important;
@@ -166,7 +166,7 @@
             box-sizing: border-box;
             background: white;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            padding: 40mm 15mm 15mm 15mm !important;
+            padding: 20mm 15mm 15mm 15mm !important;
             font-family: Arial, Helvetica, sans-serif;
         }
 
@@ -1686,8 +1686,8 @@
     <!-- ================= LOGIKA JAVASCRIPT & BRIDGING KE CODE.GS ================= -->
     <script>
         // ================= KONFIGURASI KONEKSI DATABASE & DEPLOYMENT =================
-        const IS_PREVIEW = false; // set true jika ingin mode simulasi (preview canvas) tanpa connect ke sheets
-        const GAS_URL = 'https://script.google.com/macros/s/AKfycbyLGHeOX6_P-b1KTN4r07SqXTNZiKR2m4kXB3_n99Q2oz9FT-_lbbAGeqiO4V1SsVNoBw/exec';
+        const IS_PREVIEW = true; // set true jika ingin mode simulasi (preview canvas) tanpa connect ke sheets
+        const GAS_URL = '_P-b1KTN4r07SqXTNZiKR2m4kXB3_n99Q2oz9FT-_lbbAGeqiO4V1SsVNoBw/exec';
 
         // Data Cadangan Default (Fallback & Inisialisasi Instan)
         const defaultSettings = {
@@ -3880,5 +3880,4 @@
         });
     </script>
 </body>
-
 </html>
