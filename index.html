@@ -67,7 +67,7 @@
       --tbs-sidebar-w: 248px;
       --tbs-header-h: 62px;
       --tbs-font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --tbs-font-paper: 'Times New Roman', Times, Georgia, serif;
+      --tbs-font-paper: 'Book Antiqua', Palatino, 'Palatino Linotype', 'URW Palladio L', Georgia, serif;
 
       --tbs-transition: 160ms cubic-bezier(0.2, 0.6, 0.3, 1);
     }
@@ -1485,7 +1485,7 @@
       background: #FFFFFF;
       color: #000000;
       font-family: var(--tbs-font-paper);
-      font-size: 10pt;
+      font-size: 11pt;
       line-height: 1.25;
       box-shadow: var(--tbs-shadow-paper);
       position: relative;
@@ -1568,7 +1568,7 @@
     }
 
     .tbs-rp-title-line1 {
-      font-size: 11.4pt;
+      font-size: 11pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.01em;
@@ -1576,7 +1576,7 @@
     }
 
     .tbs-rp-title-line2 {
-      font-size: 11.6pt;
+      font-size: 11pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.015em;
@@ -1584,7 +1584,7 @@
     }
 
     .tbs-rp-title-line3 {
-      font-size: 10.6pt;
+      font-size: 11pt;
       font-weight: 700;
       line-height: 1.26;
     }
@@ -1594,7 +1594,7 @@
       width: 100%;
       border-collapse: collapse;
       margin-bottom: 3.5mm;
-      font-size: 10pt;
+      font-size: 11pt;
       line-height: 1.3;
     }
 
@@ -1629,7 +1629,7 @@
 
     /* SECTION HEADING */
     .tbs-rp-sec-title {
-      font-size: 10pt;
+      font-size: 11pt;
       font-weight: 700;
       text-transform: uppercase;
       margin: 0 0 1.1mm 0;
@@ -1654,7 +1654,7 @@
 
     .tbs-rp-table thead th {
       background-color: #CFCFCF;
-      font-size: 9.6pt;
+      font-size: 11pt;
       font-weight: 700;
       text-align: center;
       padding: 1.3mm 1.5mm;
@@ -1664,9 +1664,9 @@
     }
 
     .tbs-rp-table tbody td {
-      font-size: 9.2pt;
+      font-size: 11pt;
       padding: 1.15mm 2mm;
-      line-height: 1.21;
+      line-height: 1.22;
       word-wrap: break-word;
     }
 
@@ -1682,9 +1682,18 @@
       text-align: center;
     }
 
+    .tbs-rp-table tbody td.tbs-rp-col-mapel {
+      font-family: var(--tbs-font-paper);
+      font-size: 11pt;
+      line-height: 1.22;
+    }
+
     .tbs-rp-table tbody td.tbs-rp-col-desc {
       text-align: left;
       padding: 1.15mm 2.2mm;
+      font-family: var(--tbs-font-paper);
+      font-size: 11pt;
+      line-height: 1.22;
     }
 
     .tbs-rp-table tr {
@@ -1700,7 +1709,7 @@
     }
 
     .tbs-rp-note-title {
-      font-size: 10pt;
+      font-size: 11pt;
       font-weight: 700;
       text-transform: uppercase;
       margin: 0 0 1.2mm 0;
@@ -1709,8 +1718,9 @@
     .tbs-rp-note-box {
       border: 1px solid #000000;
       padding: 1.8mm 2.8mm;
-      font-size: 9.2pt;
-      line-height: 1.25;
+      font-family: var(--tbs-font-paper);
+      font-size: 11pt;
+      line-height: 1.22;
       min-height: 12mm;
       white-space: pre-wrap;
     }
@@ -1719,8 +1729,8 @@
     .tbs-rp-sign-section {
       page-break-inside: avoid;
       break-inside: avoid;
-      font-size: 9.8pt;
-      line-height: 1.28;
+      font-size: 11pt;
+      line-height: 1.26;
     }
 
     .tbs-rp-sign-table {
@@ -1765,7 +1775,7 @@
     }
 
     .tbs-rp-sign-niy {
-      font-size: 9.4pt;
+      font-size: 11pt;
       margin-top: 0.4mm;
     }
 
@@ -1776,14 +1786,15 @@
     .tbs-paper.is-compact .tbs-rp-header { margin-bottom: 3mm; }
     .tbs-paper.is-compact .tbs-rp-logos-row { min-height: 14mm; margin-bottom: 1mm; }
     .tbs-paper.is-compact .tbs-rp-logo-slot img { max-height: 15.5mm; }
-    .tbs-paper.is-compact .tbs-rp-identity { margin-bottom: 2.5mm; font-size: 9.6pt; line-height: 1.24; }
+    .tbs-paper.is-compact .tbs-rp-identity { margin-bottom: 2.5mm; font-size: 11pt; line-height: 1.22; }
     .tbs-paper.is-compact .tbs-rp-table { margin-bottom: 2.5mm; }
-    .tbs-paper.is-compact .tbs-rp-table thead th { padding: 1mm 1.4mm; font-size: 9.2pt; }
-    .tbs-paper.is-compact .tbs-rp-table tbody td { font-size: 8.8pt; padding: 0.9mm 1.8mm; line-height: 1.18; }
-    .tbs-paper.is-compact .tbs-rp-table tbody td.tbs-rp-col-desc { padding: 0.9mm 2mm; }
+    .tbs-paper.is-compact .tbs-rp-table thead th { padding: 1mm 1.4mm; font-size: 11pt; }
+    .tbs-paper.is-compact .tbs-rp-table tbody td { font-size: 11pt; padding: 0.9mm 1.8mm; line-height: 1.18; }
+    .tbs-paper.is-compact .tbs-rp-table tbody td.tbs-rp-col-mapel { font-family: var(--tbs-font-paper); font-size: 11pt; line-height: 1.18; }
+    .tbs-paper.is-compact .tbs-rp-table tbody td.tbs-rp-col-desc { padding: 0.9mm 2mm; font-family: var(--tbs-font-paper); font-size: 11pt; line-height: 1.18; }
     .tbs-paper.is-compact .tbs-rp-note-wrap { margin-bottom: 3mm; }
-    .tbs-paper.is-compact .tbs-rp-note-box { font-size: 8.8pt; padding: 1.5mm 2.4mm; min-height: 10mm; line-height: 1.2; }
-    .tbs-paper.is-compact .tbs-rp-sign-section { font-size: 9.4pt; line-height: 1.22; }
+    .tbs-paper.is-compact .tbs-rp-note-box { font-family: var(--tbs-font-paper); font-size: 11pt; padding: 1.5mm 2.4mm; min-height: 10mm; line-height: 1.18; }
+    .tbs-paper.is-compact .tbs-rp-sign-section { font-size: 11pt; line-height: 1.2; }
     .tbs-paper.is-compact .tbs-rp-sign-gap { height: 12mm; }
 
     /* Hidden dedicated print stage */
