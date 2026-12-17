@@ -2244,14 +2244,14 @@
       };
 
       const DEFAULT_SUBJECTS = [
-        { id: 'subj_fiqih', code: 'DN-01', name: 'Fiqih Ubudiyah', category: 'Diniyyah', teacher: '', order: 1 },
-        { id: 'subj_arab', code: 'BH-01', name: 'Lughatul Arabiyah', category: 'Bahasa', teacher: '', order: 2 },
-        { id: 'subj_khalaq', code: 'DN-02', name: 'Taysirul Khalaq', category: 'Diniyyah', teacher: '', order: 3 },
-        { id: 'subj_alala', code: 'DN-03', name: 'Alala', category: 'Diniyyah', teacher: '', order: 4 },
-        { id: 'subj_tahfidz', code: 'TF-01', name: "Tahfidzul Qur'an", category: 'Tahfidz', teacher: '', order: 5 },
-        { id: 'subj_muhadhoroh', code: 'KT-01', name: 'Muhadhoroh', category: 'Keterampilan', teacher: '', order: 6 },
-        { id: 'subj_safinatun', code: 'DN-04', name: 'Safinatun Naja', category: 'Diniyyah', teacher: '', order: 7 },
-        { id: 'subj_inggris', code: 'BH-02', name: 'Bahasa Inggris', category: 'Bahasa', teacher: '', order: 8 }
+        { id: 'subj_fiqih', code: 'DN-01', name: 'Fiqih Ubudiyah', category: 'Diniyyah', teacher: '', order: 1, includeInReport: true },
+        { id: 'subj_arab', code: 'BH-01', name: 'Lughatul Arabiyah', category: 'Bahasa', teacher: '', order: 2, includeInReport: true },
+        { id: 'subj_khalaq', code: 'DN-02', name: 'Taysirul Khalaq', category: 'Diniyyah', teacher: '', order: 3, includeInReport: true },
+        { id: 'subj_alala', code: 'DN-03', name: 'Alala', category: 'Diniyyah', teacher: '', order: 4, includeInReport: true },
+        { id: 'subj_tahfidz', code: 'TF-01', name: "Tahfidzul Qur'an", category: 'Tahfidz', teacher: '', order: 5, includeInReport: true },
+        { id: 'subj_muhadhoroh', code: 'KT-01', name: 'Muhadhoroh', category: 'Keterampilan', teacher: '', order: 6, includeInReport: true },
+        { id: 'subj_safinatun', code: 'DN-04', name: 'Safinatun Naja', category: 'Diniyyah', teacher: '', order: 7, includeInReport: true },
+        { id: 'subj_inggris', code: 'BH-02', name: 'Bahasa Inggris', category: 'Bahasa', teacher: '', order: 8, includeInReport: true }
       ];
 
       const SUBJECT_CATEGORIES = ['Diniyyah', 'Tahfidz', 'Bahasa', 'Keterampilan', 'Umum'];
@@ -2418,15 +2418,23 @@
           return `${studentId}__${semester}`;
         },
 
+        getReportSubjects(subjects) {
+          return (subjects || [])
+            .filter((subj) => subj && subj.includeInReport !== false)
+            .slice()
+            .sort((a, b) => a.order - b.order);
+        },
+
         getReportStats(report, subjects) {
-          const total = subjects.length;
+          const activeSubjects = this.getReportSubjects(subjects);
+          const total = activeSubjects.length;
           if (!report || !report.scores) {
             return { filled: 0, total, avg: null, status: 'empty' };
           }
           let filled = 0;
           let sum = 0;
           let scoreCount = 0;
-          subjects.forEach((subj) => {
+          activeSubjects.forEach((subj) => {
             const item = report.scores[subj.id];
             if (item && item.score !== '' && item.score !== null && item.score !== undefined && !Number.isNaN(Number(item.score))) {
               filled += 1;
@@ -2437,7 +2445,7 @@
           const avg = scoreCount > 0 ? (sum / scoreCount) : null;
           let status = 'empty';
           if (filled === 0) status = 'empty';
-          else if (filled === total && report.status === 'final') status = 'final';
+          else if (total > 0 && filled === total && report.status === 'final') status = 'final';
           else status = 'draft';
           return { filled, total, avg, status };
         },
@@ -2669,9 +2677,10 @@
                 const nextCode = sub.code || (def ? def.code : `MP-${String(idx + 1).padStart(2, '0')}`);
                 const nextCat = sub.category || (def ? def.category : 'Diniyyah');
                 const nextTeacher = typeof sub.teacher === 'string' ? sub.teacher : '';
-                if (sub.code !== nextCode || sub.category !== nextCat || sub.teacher !== nextTeacher) {
+                const nextInclude = typeof sub.includeInReport === 'boolean' ? sub.includeInReport : true;
+                if (sub.code !== nextCode || sub.category !== nextCat || sub.teacher !== nextTeacher || sub.includeInReport !== nextInclude) {
                   dirty = true;
-                  return { ...sub, code: nextCode, category: nextCat, teacher: nextTeacher };
+                  return { ...sub, code: nextCode, category: nextCat, teacher: nextTeacher, includeInReport: nextInclude };
                 }
                 return sub;
               });
@@ -2806,6 +2815,7 @@
               const cleanCode = String(sub.code || '').trim();
               const cleanCategory = String(sub.category || '').trim() || 'Diniyyah';
               const cleanTeacher = String(sub.teacher || '').trim();
+              const includeInReport = sub.includeInReport !== false;
               if (sub.id) {
                 const idx = db.subjects.findIndex((x) => x.id === sub.id);
                 if (idx === -1) {
@@ -2816,7 +2826,8 @@
                   name: cleanName,
                   code: cleanCode || db.subjects[idx].code || '',
                   category: cleanCategory,
-                  teacher: cleanTeacher
+                  teacher: cleanTeacher,
+                  includeInReport: sub.includeInReport === undefined ? (db.subjects[idx].includeInReport !== false) : includeInReport
                 };
               } else {
                 const maxOrder = db.subjects.reduce((m, x) => Math.max(m, Number(x.order) || 0), 0);
@@ -2827,12 +2838,34 @@
                   name: cleanName,
                   category: cleanCategory,
                   teacher: cleanTeacher,
-                  order: nextOrder
+                  order: nextOrder,
+                  includeInReport
                 });
               }
               db.subjects.sort((a, b) => a.order - b.order);
               this.saveDB(db);
               return { success: true, message: sub.id ? 'Mata pelajaran diperbarui.' : 'Mata pelajaran ditambahkan.', data: db.subjects, error: null };
+            }
+
+            case 'toggleSubjectReport': {
+              const id = String(payload.id || '').trim();
+              const includeInReport = Boolean(payload.includeInReport);
+              const idx = db.subjects.findIndex((x) => x.id === id);
+              if (idx === -1) {
+                return { success: false, message: 'Mata pelajaran tidak ditemukan.', data: null, error: { code: 'NOT_FOUND' } };
+              }
+              const targetName = db.subjects[idx].name;
+              db.subjects[idx].includeInReport = includeInReport;
+              db.subjects.sort((a, b) => a.order - b.order);
+              this.saveDB(db);
+              return {
+                success: true,
+                message: includeInReport
+                  ? `"${targetName}" dimasukkan ke dalam raport.`
+                  : `"${targetName}" tidak dimunculkan di raport.`,
+                data: db.subjects,
+                error: null
+              };
             }
 
             case 'deleteSubject': {
@@ -3562,7 +3595,7 @@
             : 3;
           const topSpaceMm = Math.round(topSpaceCm * 100) / 10;
 
-          const list = (subjects || State.subjects).slice().sort((a, b) => a.order - b.order);
+          const list = Utils.getReportSubjects(subjects || State.subjects);
           const safeLeft = Utils.sanitizeImageUrl(cfg.logoLeft);
           const safeRight = Utils.sanitizeImageUrl(cfg.logoRight);
           const hasAnyLogo = Boolean(safeLeft || safeRight);
@@ -3639,7 +3672,7 @@
                     </tr>
                   </thead>
                   <tbody>
-                    ${rowsHtml || '<tr><td colspan="5" style="text-align:center;padding:8mm;">Belum ada mata pelajaran terdaftar.</td></tr>'}
+                    ${rowsHtml || '<tr><td colspan="5" style="text-align:center;padding:8mm;">Belum ada mata pelajaran yang dicentang untuk ditampilkan di raport.</td></tr>'}
                   </tbody>
                 </table>
 
@@ -4330,7 +4363,7 @@
                   <div class="tbs-panel-head">
                     <div>
                       <h2>Progres Kelengkapan per Kelas</h2>
-                      <p>Semester ${Utils.escapeHtml(sem)} • ${State.subjects.length} mata pelajaran diniyyah</p>
+                      <p>Semester ${Utils.escapeHtml(sem)} • ${Utils.getReportSubjects(State.subjects).length} dari ${State.subjects.length} mata pelajaran tampil di raport</p>
                     </div>
                   </div>
                   <div class="tbs-panel-body">
@@ -4377,7 +4410,7 @@
                       <div class="tbs-quick-item">
                         <div>
                           <strong style="display:block;font-size:13.5px;">Kelola Data Pelajaran</strong>
-                          <span style="font-size:12px;color:var(--tbs-muted);">${State.subjects.length} mata pelajaran terdaftar di raport</span>
+                          <span style="font-size:12px;color:var(--tbs-muted);">${Utils.getReportSubjects(State.subjects).length} tampil di raport (${State.subjects.length} total mapel)</span>
                         </div>
                         <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" data-dash-go="subjects">Kelola</button>
                       </div>
@@ -5621,6 +5654,7 @@
           const canWrite = AuthService.can('subjects.write');
           const canDelete = AuthService.can('subjects.delete');
           const allSorted = State.subjects.slice().sort((a, b) => a.order - b.order);
+          const includedCount = allSorted.filter((s) => s.includeInReport !== false).length;
           const q = State.subjectSearch.trim().toLowerCase();
           const categories = this.getSubjectCategories();
           const sem = State.settings.activeSemester;
@@ -5677,10 +5711,17 @@
                   <div style="padding:12px 20px 0;">
                     <div class="tbs-alert-inline is-info">
                       <span style="display:flex;flex-shrink:0;margin-top:1px;">${icon('info', 15)}</span>
-                      <span>Mode lihat saja. Penambahan, pengubahan, dan penghapusan data pelajaran hanya dapat dilakukan oleh <strong>Admin / Penanggungjawab</strong>.</span>
+                      <span>Mode lihat saja. Penambahan, pengubahan, penentuan mapel masuk raport, dan penghapusan data pelajaran hanya dapat dilakukan oleh <strong>Admin / Penanggungjawab</strong>.</span>
                     </div>
                   </div>
-                ` : ''}
+                ` : `
+                  <div style="padding:12px 20px 0;">
+                    <div class="tbs-alert-inline is-info">
+                      <span style="display:flex;flex-shrink:0;margin-top:1px;">${icon('info', 15)}</span>
+                      <span>Centang kotak pada kolom <strong>Masuk Raport</strong> untuk menampilkan pelajaran di raport &amp; input nilai. Pelajaran yang tidak dicentang tidak akan dimunculkan di raport (saat ini <strong>${includedCount} dari ${allSorted.length}</strong> pelajaran tampil di raport).</span>
+                    </div>
+                  </div>
+                `}
 
                 ${filtered.length === 0 ? `
                   <div class="tbs-empty">
@@ -5694,8 +5735,9 @@
                     <table class="tbs-table">
                       <thead>
                         <tr>
+                          <th style="width:140px;">Masuk Raport</th>
                           <th style="width:62px;">Urut</th>
-                          <th style="width:100px;">Kode</th>
+                          <th style="width:95px;">Kode</th>
                           <th>Nama Pelajaran</th>
                           <th>Kelompok</th>
                           <th>Pengampu</th>
@@ -5708,13 +5750,22 @@
                           const globalIdx = allSorted.findIndex((x) => x.id === sub.id);
                           const scoredCount = countScoredStudents(sub.id);
                           const tplCount = State.templates.filter((t) => t.subjectId === sub.id).length;
+                          const isIncluded = sub.includeInReport !== false;
                           return `
-                            <tr>
+                            <tr style="${isIncluded ? '' : 'opacity:0.72;background:var(--tbs-surface-alt);'}">
+                              <td>
+                                <label style="display:inline-flex;align-items:center;gap:8px;cursor:${canWrite ? 'pointer' : 'default'};font-size:12.5px;font-weight:600;color:${isIncluded ? 'var(--tbs-primary)' : 'var(--tbs-muted)'};">
+                                  <input type="checkbox" data-sub-include="${Utils.escapeHtml(sub.id)}" ${isIncluded ? 'checked' : ''} ${canWrite ? '' : 'disabled'} style="width:17px;height:17px;accent-color:var(--tbs-primary);cursor:${canWrite ? 'pointer' : 'default'};">
+                                  <span>${isIncluded ? 'Masuk' : 'Tidak'}</span>
+                                </label>
+                              </td>
                               <td><strong>#${globalIdx + 1}</strong></td>
                               <td style="color:var(--tbs-muted);white-space:nowrap;">${Utils.escapeHtml(sub.code || '-')}</td>
                               <td>
                                 <strong>${Utils.escapeHtml(sub.name)}</strong>
-                                <div style="font-size:11.5px;color:var(--tbs-muted);">${tplCount} template deskripsi</div>
+                                <div style="font-size:11.5px;color:var(--tbs-muted);">
+                                  ${tplCount} template deskripsi • ${isIncluded ? '<span style="color:var(--tbs-success);font-weight:600;">Tampil di raport</span>' : '<span style="color:var(--tbs-warning);font-weight:600;">Tidak dimunculkan di raport</span>'}
+                                </div>
                               </td>
                               <td><span class="tbs-badge tbs-badge-neutral">${Utils.escapeHtml(sub.category || 'Diniyyah')}</span></td>
                               <td>${Utils.escapeHtml(sub.teacher || '-')}</td>
@@ -5739,7 +5790,7 @@
                     </table>
                   </div>
                   <div class="tbs-panel-foot">
-                    <span style="font-size:12.5px;color:var(--tbs-muted);">Menampilkan ${filtered.length} dari ${allSorted.length} mata pelajaran • Urutan menentukan tampilan tabel cetak raport</span>
+                    <span style="font-size:12.5px;color:var(--tbs-muted);">Menampilkan ${filtered.length} dari ${allSorted.length} mata pelajaran (${includedCount} masuk raport) • Hanya yang dicentang akan muncul di raport</span>
                     ${isFiltered ? `<button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" id="tbs-subj-reset-filter">Reset Filter</button>` : ''}
                   </div>
                 `}
@@ -5778,6 +5829,34 @@
         },
 
         bindSubjectRowActions(rootEl, onRefresh) {
+          rootEl.querySelectorAll('[data-sub-include]').forEach((chk) => {
+            chk.addEventListener('change', async () => {
+              if (!AuthService.can('subjects.write')) {
+                chk.checked = !chk.checked;
+                return;
+              }
+              const id = chk.getAttribute('data-sub-include');
+              const includeInReport = chk.checked;
+              try {
+                Loader.show('Menyimpan status raport...');
+                const res = await API.request('toggleSubjectReport', { id, includeInReport });
+                if (res.success && Array.isArray(res.data)) {
+                  State.subjects = res.data;
+                  State.gradeDraft = null;
+                  Toast.show(res.message, 'success');
+                  onRefresh();
+                } else {
+                  chk.checked = !includeInReport;
+                  Toast.show(res.message || 'Gagal memperbarui status raport.', 'error');
+                }
+              } catch (err) {
+                chk.checked = !includeInReport;
+                Toast.show(err.message, 'error');
+              } finally {
+                Loader.hide();
+              }
+            });
+          });
           rootEl.querySelectorAll('[data-sub-edit]').forEach((btn) => {
             btn.addEventListener('click', () => {
               if (!AuthService.can('subjects.write')) return;
@@ -6149,7 +6228,8 @@
           const currentIdx = State.students.findIndex((s) => s.id === State.gradeStudentId);
           const currentStu = State.students[currentIdx];
           const scale = State.settings.gradeScale;
-          const sortedSubjects = State.subjects.slice().sort((a, b) => a.order - b.order);
+          const sortedSubjects = Utils.getReportSubjects(State.subjects);
+          const hiddenSubjectCount = Math.max(0, State.subjects.length - sortedSubjects.length);
 
           container.innerHTML = `
             <div class="tbs-stack">
@@ -6178,8 +6258,8 @@
                     </div>
                   </div>
                   <div style="margin-top:12px;font-size:12px;color:var(--tbs-muted);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-                    <span>KKM: <strong>${Utils.escapeHtml(State.settings.kkm)}</strong> &nbsp;|&nbsp; Predikat otomatis: A &ge; ${scale.A}, B &ge; ${scale.B}, C &ge; ${scale.C}, D &lt; ${scale.C}</span>
-                    <span id="tbs-gr-status-pill">${this.getStatusBadge(Utils.getReportStats(draft, State.subjects).status, Utils.getReportStats(draft, State.subjects).filled, State.subjects.length)}</span>
+                    <span>KKM: <strong>${Utils.escapeHtml(State.settings.kkm)}</strong> &nbsp;|&nbsp; Predikat otomatis: A &ge; ${scale.A}, B &ge; ${scale.B}, C &ge; ${scale.C}, D &lt; ${scale.C}${hiddenSubjectCount > 0 ? ` &nbsp;|&nbsp; ${hiddenSubjectCount} mapel non-raport disembunyikan` : ''}</span>
+                    <span id="tbs-gr-status-pill">${this.getStatusBadge(Utils.getReportStats(draft, State.subjects).status, Utils.getReportStats(draft, State.subjects).filled, sortedSubjects.length)}</span>
                   </div>
                 </div>
               </section>
@@ -6193,7 +6273,13 @@
                 </div>
 
                 <div class="tbs-grade-list">
-                  ${sortedSubjects.map((subj, idx) => {
+                  ${sortedSubjects.length === 0 ? `
+                    <div class="tbs-empty" style="background:var(--tbs-surface);border:1px solid var(--tbs-border);border-radius:var(--tbs-radius-md);">
+                      <div class="tbs-empty-icon">${icon('bookOpen', 22)}</div>
+                      <h3>Belum ada pelajaran yang masuk raport</h3>
+                      <p>Centang minimal satu pelajaran di menu <strong>Data Pelajaran</strong> agar muncul di form input nilai dan cetakan raport.</p>
+                    </div>
+                  ` : sortedSubjects.map((subj, idx) => {
                     const entry = draft.scores[subj.id] || { score: '', predikat: '', manualPredikat: false, description: '' };
                     const hasScore = entry.score !== '' && entry.score !== null && entry.score !== undefined && !Number.isNaN(Number(entry.score));
                     const predText = entry.predikat || '-';
@@ -6371,7 +6457,7 @@
             const pill = document.getElementById('tbs-gr-status-pill');
             if (pill) {
               const st = Utils.getReportStats(draft, State.subjects);
-              pill.innerHTML = this.getStatusBadge(st.status, st.filled, State.subjects.length);
+              pill.innerHTML = this.getStatusBadge(st.status, st.filled, st.total);
             }
           };
 
@@ -6462,7 +6548,7 @@
           });
 
           const performSave = async (status) => {
-            for (const subj of State.subjects) {
+            for (const subj of Utils.getReportSubjects(State.subjects)) {
               const v = draft.scores[subj.id] ? draft.scores[subj.id].score : '';
               if (v !== '' && (Number(v) < 0 || Number(v) > 100 || Number.isNaN(Number(v)))) {
                 Toast.show(`Nilai ${subj.name} harus berada di rentang 0–100.`, 'error');
@@ -6932,6 +7018,7 @@
                 <table class="tbs-table">
                   <thead>
                     <tr>
+                      <th style="width:125px;">Masuk Raport</th>
                       <th style="width:60px;">Urut</th>
                       <th style="width:95px;">Kode</th>
                       <th>Nama Mata Pelajaran</th>
@@ -6941,8 +7028,16 @@
                     </tr>
                   </thead>
                   <tbody>
-                    ${list.map((sub, idx) => `
-                      <tr>
+                    ${list.map((sub, idx) => {
+                      const isIncluded = sub.includeInReport !== false;
+                      return `
+                      <tr style="${isIncluded ? '' : 'opacity:0.72;background:var(--tbs-surface-alt);'}">
+                        <td>
+                          <label style="display:inline-flex;align-items:center;gap:8px;cursor:${canWrite ? 'pointer' : 'default'};font-size:12.5px;font-weight:600;color:${isIncluded ? 'var(--tbs-primary)' : 'var(--tbs-muted)'};">
+                            <input type="checkbox" data-sub-include="${Utils.escapeHtml(sub.id)}" ${isIncluded ? 'checked' : ''} ${canWrite ? '' : 'disabled'} style="width:16px;height:16px;accent-color:var(--tbs-primary);">
+                            <span>${isIncluded ? 'Masuk' : 'Tidak'}</span>
+                          </label>
+                        </td>
                         <td><strong>${idx + 1}</strong></td>
                         <td style="color:var(--tbs-muted);white-space:nowrap;">${Utils.escapeHtml(sub.code || '-')}</td>
                         <td><strong>${Utils.escapeHtml(sub.name)}</strong></td>
@@ -6956,8 +7051,8 @@
                             ${canDelete ? `<button type="button" class="tbs-btn tbs-btn-ghost tbs-btn-icon" style="color:var(--tbs-danger);" data-sub-del="${Utils.escapeHtml(sub.id)}" title="Hapus">${icon('trash', 15)}</button>` : ''}
                           </div>
                         </td>
-                      </tr>
-                    `).join('')}
+                      </tr>`;
+                    }).join('')}
                   </tbody>
                 </table>
               </div>
@@ -6977,6 +7072,7 @@
           const isEdit = Boolean(subject);
           const categories = this.getSubjectCategories();
           const defaultCat = isEdit && subject.category ? subject.category : 'Diniyyah';
+          const defaultInclude = isEdit ? (subject.includeInReport !== false) : true;
           Modal.open({
             title: isEdit ? 'Ubah Data Pelajaran' : 'Tambah Data Pelajaran',
             bodyHtml: `
@@ -7001,7 +7097,11 @@
                   <label for="tbs-sub-teacher">Guru Pengampu (opsional)</label>
                   <input id="tbs-sub-teacher" class="tbs-input" value="${Utils.escapeHtml(isEdit ? (subject.teacher || '') : '')}" placeholder="Contoh: Ust. Abdullah">
                 </div>
-                <div id="tbs-sub-form-err" class="tbs-field-error tbs-hidden"></div>
+                <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;cursor:pointer;padding:10px 12px;border:1px solid var(--tbs-border);border-radius:var(--tbs-radius-sm);background:var(--tbs-surface-alt);">
+                  <input type="checkbox" id="tbs-sub-include" ${defaultInclude ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--tbs-primary);">
+                  <span>Masukkan pelajaran ini ke dalam raport (tampil saat input nilai &amp; cetak raport)</span>
+                </label>
+                <div id="tbs-sub-form-err" class="tbs-field-error tbs-hidden" style="margin-top:8px;"></div>
               </form>`,
             footerHtml: `
               <button type="button" class="tbs-btn tbs-btn-secondary" id="tbs-sub-cancel">Batal</button>
@@ -7017,6 +7117,7 @@
                 const code = document.getElementById('tbs-sub-code').value.trim();
                 const category = document.getElementById('tbs-sub-category').value;
                 const teacher = document.getElementById('tbs-sub-teacher').value.trim();
+                const includeInReport = document.getElementById('tbs-sub-include').checked;
                 if (!name) {
                   errEl.textContent = 'Nama mata pelajaran wajib diisi.';
                   errEl.classList.remove('tbs-hidden');
@@ -7027,7 +7128,7 @@
                 try {
                   Loader.show('Menyimpan...');
                   const res = await API.request('saveSubject', {
-                    subject: { id: isEdit ? subject.id : undefined, code, name, category, teacher }
+                    subject: { id: isEdit ? subject.id : undefined, code, name, category, teacher, includeInReport }
                   });
                   if (!res.success) {
                     errEl.textContent = res.message;
