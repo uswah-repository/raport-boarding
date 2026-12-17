@@ -2110,23 +2110,28 @@
         print-color-adjust: exact !important;
       }
 
-      #tbs-app-shell,
-      #tbs-login-view,
-      #tbs-portal-view,
-      #tbs-modal-root,
-      #tbs-toast-root,
-      #tbs-loading-root {
+      body.tbs-app-root > *:not(#tbs-print-stage) {
         display: none !important;
       }
 
       #tbs-print-stage {
         display: block !important;
+        visibility: visible !important;
+        position: static !important;
+        left: auto !important;
+        top: auto !important;
         margin: 0 !important;
         padding: 0 !important;
+        width: auto !important;
+        height: auto !important;
         background: #FFFFFF !important;
       }
 
       #tbs-print-stage .tbs-paper {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative !important;
         box-shadow: none !important;
         margin: 0 !important;
         border: none !important;
@@ -3323,6 +3328,12 @@
           State.user = null;
           State.gradeDirty = false;
           State.isPrinting = false;
+          const stage = document.getElementById('tbs-print-stage');
+          if (stage) {
+            delete stage.dataset.prepared;
+            stage.innerHTML = '';
+            stage.setAttribute('aria-hidden', 'true');
+          }
           try { sessionStorage.removeItem(APP_CONFIG.SESSION_KEY); } catch (_) {}
           try { localStorage.removeItem(APP_CONFIG.SESSION_KEY); } catch (_) {}
         },
@@ -3760,7 +3771,9 @@
             });
           }).join('');
           stage.innerHTML = html;
+          stage.removeAttribute('aria-hidden');
           this.fitSheets(stage);
+          stage.dataset.prepared = '1';
           return stage;
         },
 
@@ -3789,23 +3802,166 @@
             return;
           }
           const imgs = Array.from(stage.querySelectorAll('img'));
-          Promise.all(imgs.map((img) => img.complete ? Promise.resolve() : new Promise((res) => { img.onload = res; img.onerror = res; })))
-            .then(() => {
-              this.fitSheets(stage);
-              stage.dataset.prepared = '1';
-              setTimeout(() => {
-                try {
-                  window.print();
-                } finally {
-                  State.lastPrintAt = Date.now();
-                  ActivityMonitor.touch(true);
-                }
-              }, 80);
-            });
+          const pending = imgs.filter((img) => !img.complete);
+          const triggerPrint = () => {
+            this.fitSheets(stage);
+            stage.dataset.prepared = '1';
+            try {
+              window.print();
+            } finally {
+              State.lastPrintAt = Date.now();
+              ActivityMonitor.touch(true);
+            }
+          };
+
+          // Panggil window.print() secara sinkron bila semua gambar sudah siap agar tidak diblokir browser HP
+          if (pending.length === 0) {
+            triggerPrint();
+          } else {
+            Promise.all(pending.map((img) => new Promise((res) => { img.onload = res; img.onerror = res; })))
+              .then(triggerPrint);
+          }
         },
 
         printReports(studentIds, semester, showKop = true) {
           this.printFromData({
+            studentIds,
+            semester,
+            students: State.students,
+            reports: State.reports,
+            settings: State.settings,
+            subjects: State.subjects,
+            showKop
+          });
+        },
+
+        _loadExternalScript(url) {
+          return new Promise((resolve, reject) => {
+            const existing = document.querySelector(`script[src="${url}"]`);
+            if (existing) {
+              if (existing.dataset.loaded === '1') { resolve(); return; }
+              existing.addEventListener('load', resolve, { once: true });
+              existing.addEventListener('error', () => reject(new Error('Gagal memuat pustaka PDF.')), { once: true });
+              return;
+            }
+            const s = document.createElement('script');
+            s.src = url;
+            s.async = true;
+            s.onload = () => { s.dataset.loaded = '1'; resolve(); };
+            s.onerror = () => reject(new Error('Gagal memuat pustaka PDF.'));
+            document.head.appendChild(s);
+          });
+        },
+
+        async ensurePdfLibs() {
+          if (!window.html2canvas) {
+            await this._loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+          }
+          if (!window.jspdf || !window.jspdf.jsPDF) {
+            await this._loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+          }
+          if (!window.html2canvas || !window.jspdf || !window.jspdf.jsPDF) {
+            throw new Error('Pustaka PDF belum siap.');
+          }
+        },
+
+        async downloadPdfFromData({ studentIds, semester, students, reports, settings, subjects, showKop = true, fileName = '' }) {
+          if (!studentIds || studentIds.length === 0) {
+            Toast.show('Pilih minimal satu murid untuk diunduh.', 'warning');
+            return;
+          }
+          const cfg = settings || State.settings;
+          const meta = this.getPaperMeta(cfg);
+          const stuList = students || State.students;
+
+          State.isPrinting = true;
+          ActivityMonitor.touch(true);
+
+          const host = document.createElement('div');
+          host.style.cssText = 'position:fixed;left:-10000px;top:0;width:auto;background:#FFFFFF;z-index:-1;pointer-events:none;';
+          try {
+            Loader.show('Menyiapkan file PDF...');
+            await this.ensurePdfLibs();
+
+            host.innerHTML = studentIds.map((id) => {
+              const stu = stuList.find((s) => s.id === id);
+              if (!stu) return '';
+              const key = Utils.getReportKey(stu.id, semester);
+              const rep = (reports || State.reports)[key] || null;
+              return this.renderSheet({
+                student: stu,
+                semester,
+                report: rep,
+                settings: cfg,
+                subjects: subjects || State.subjects,
+                showKop
+              });
+            }).join('');
+
+            document.body.appendChild(host);
+            const imgs = Array.from(host.querySelectorAll('img')).filter((img) => !img.complete);
+            if (imgs.length > 0) {
+              await Promise.all(imgs.map((img) => new Promise((res) => { img.onload = res; img.onerror = res; })));
+            }
+            if (document.fonts && document.fonts.ready) {
+              try { await document.fonts.ready; } catch (_) {}
+            }
+            this.fitSheets(host);
+
+            const papers = Array.from(host.querySelectorAll('.tbs-paper'));
+            if (papers.length === 0) {
+              Toast.show('Tidak ada halaman raport untuk dibuat PDF.', 'warning');
+              return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF({
+              orientation: 'portrait',
+              unit: 'mm',
+              format: [meta.widthMm, meta.heightMm],
+              compress: true
+            });
+
+            for (let i = 0; i < papers.length; i++) {
+              const paper = papers[i];
+              const canvas = await window.html2canvas(paper, {
+                scale: 2,
+                useCORS: true,
+                allowTaint: false,
+                backgroundColor: '#FFFFFF',
+                logging: false
+              });
+              const imgData = canvas.toDataURL('image/jpeg', 0.94);
+              if (i > 0) pdf.addPage([meta.widthMm, meta.heightMm], 'portrait');
+              pdf.addImage(imgData, 'JPEG', 0, 0, meta.widthMm, meta.heightMm, undefined, 'FAST');
+            }
+
+            let outName = fileName;
+            if (!outName) {
+              if (studentIds.length === 1) {
+                const one = stuList.find((s) => s.id === studentIds[0]);
+                const slug = String((one && one.name) || 'raport').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                outName = `raport-${slug}-${String(semester || '').toLowerCase()}.pdf`;
+              } else {
+                outName = `raport-massal-${String(semester || '').toLowerCase()}-${studentIds.length}-murid.pdf`;
+              }
+            }
+            pdf.save(outName);
+            Toast.show('File PDF berhasil diunduh.', 'success');
+          } catch (err) {
+            Toast.show((err && err.message ? err.message + ' ' : '') + 'Membuka dialog cetak browser...', 'warning', 4500);
+            this.printFromData({ studentIds, semester, students, reports, settings, subjects, showKop });
+          } finally {
+            host.remove();
+            State.isPrinting = false;
+            State.lastPrintAt = Date.now();
+            ActivityMonitor.touch(true);
+            Loader.hide();
+          }
+        },
+
+        downloadPdfReports(studentIds, semester, showKop = true) {
+          return this.downloadPdfFromData({
             studentIds,
             semester,
             students: State.students,
@@ -4913,6 +5069,7 @@
             `,
             footerHtml: `
               <button type="button" class="tbs-btn tbs-btn-secondary" id="tbs-av-close">Tutup</button>
+              <button type="button" class="tbs-btn tbs-btn-secondary" id="tbs-av-pdf-one">${icon('download', 15)} Unduh PDF</button>
               <button type="button" class="tbs-btn tbs-btn-secondary" id="tbs-av-print-one">${icon('printer', 15)} Cetak Murid Ini</button>
               <button type="button" class="tbs-btn tbs-btn-primary" id="tbs-av-print-all">${icon('printer', 15)} Cetak Semua (${students.length})</button>
             `,
@@ -4933,6 +5090,17 @@
                 });
               }
               document.getElementById('tbs-av-close').addEventListener('click', () => Modal.close());
+              document.getElementById('tbs-av-pdf-one').addEventListener('click', () => {
+                ReportPaper.downloadPdfFromData({
+                  studentIds: [selectedStudentId],
+                  semester: selectedSem,
+                  students,
+                  reports: arc.reports || {},
+                  settings: arc.settings || State.settings,
+                  subjects: arc.subjects || State.subjects,
+                  showKop: true
+                });
+              });
               document.getElementById('tbs-av-print-one').addEventListener('click', () => {
                 ReportPaper.printFromData({
                   studentIds: [selectedStudentId],
@@ -6482,9 +6650,14 @@
                     </div>
                   ` : ''}
 
-                  <button type="button" class="tbs-btn tbs-btn-primary tbs-btn-full" id="tbs-pr-do-print" style="min-height:42px;" ${activeIds.length === 0 ? 'disabled' : ''}>
-                    ${icon('printer', 16)}<span>Cetak / Simpan PDF (${activeIds.length})</span>
-                  </button>
+                  <div class="tbs-stack" style="gap:8px;">
+                    <button type="button" class="tbs-btn tbs-btn-primary tbs-btn-full" id="tbs-pr-do-pdf" style="min-height:42px;" ${activeIds.length === 0 ? 'disabled' : ''}>
+                      ${icon('download', 16)}<span>Unduh File PDF (${activeIds.length})</span>
+                    </button>
+                    <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-full" id="tbs-pr-do-print" style="min-height:40px;" ${activeIds.length === 0 ? 'disabled' : ''}>
+                      ${icon('printer', 16)}<span>Cetak Printer / Dialog Browser (${activeIds.length})</span>
+                    </button>
+                  </div>
                   <p class="tbs-field-hint" style="margin:8px 0 0;text-align:center;">
                     Kertas: <strong>${Utils.escapeHtml(paperMeta.label)}</strong> • Jarak atas: <strong>${topSpaceVal} cm</strong>. Di dialog cetak browser, aktifkan <em>Background graphics</em> dan atur Margin ke <em>None / 0 mm</em>.
                   </p>
@@ -6606,10 +6779,17 @@
             this.renderPrint(container);
           });
 
+          document.getElementById('tbs-pr-do-pdf').addEventListener('click', () => {
+            ReportPaper.downloadPdfReports(activeIds, State.printSemester, State.printShowKop);
+          });
+
           document.getElementById('tbs-pr-do-print').addEventListener('click', () => {
             ReportPaper.printReports(activeIds, State.printSemester, State.printShowKop);
           });
 
+          if (activeIds.length > 0) {
+            ReportPaper.populateStage(activeIds, State.printSemester, State.printShowKop);
+          }
           ReportPaper.fitSheetsWhenReady(container);
         },
 
@@ -7314,7 +7494,8 @@
                             <option value="Ganjil" ${sem === 'Ganjil' ? 'selected' : ''}>Ganjil</option>
                             <option value="Genap" ${sem === 'Genap' ? 'selected' : ''}>Genap</option>
                           </select>
-                          <button type="button" class="tbs-btn tbs-btn-primary" id="tbs-portal-print">${icon('printer', 16)} Cetak / Simpan PDF</button>
+                          <button type="button" class="tbs-btn tbs-btn-secondary" id="tbs-portal-print">${icon('printer', 16)} Cetak</button>
+                          <button type="button" class="tbs-btn tbs-btn-primary" id="tbs-portal-pdf">${icon('download', 16)} Unduh PDF</button>
                         </div>
                       </div>
                       <div class="tbs-desk-viewport" style="border:none;border-radius:0 0 var(--tbs-radius-md) var(--tbs-radius-md);">
@@ -7343,6 +7524,9 @@
           if (semSel) semSel.addEventListener('change', (e) => { State.portalSemester = e.target.value; this.renderPortal(); });
           const printBtn = document.getElementById('tbs-portal-print');
           if (printBtn && stu) printBtn.addEventListener('click', () => ReportPaper.printReports([stu.id], sem, true));
+          const pdfBtn = document.getElementById('tbs-portal-pdf');
+          if (pdfBtn && stu) pdfBtn.addEventListener('click', () => ReportPaper.downloadPdfReports([stu.id], sem, true));
+          if (stu) ReportPaper.populateStage([stu.id], sem, true);
           ReportPaper.fitSheetsWhenReady(portal);
         }
       };
@@ -7527,10 +7711,7 @@
             State.isPrinting = false;
             State.lastPrintAt = Date.now();
             ActivityMonitor.touch(true);
-            const stage = document.getElementById('tbs-print-stage');
-            if (!stage) return;
-            delete stage.dataset.prepared;
-            stage.innerHTML = '';
+            // Jangan kosongkan #tbs-print-stage di afterprint karena di Android Chrome afterprint sering terpanggil sebelum PDF selesai ditulis
           });
 
           const restored = AuthService.restoreSession();
