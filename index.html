@@ -4285,7 +4285,6 @@
         /* ---------- DASHBOARD ---------- */
         renderDashboard(container) {
           const sem = State.settings.activeSemester;
-          const paperMeta = ReportPaper.getPaperMeta(State.settings);
           const totalStu = State.students.length;
           let finalCount = 0;
           let draftCount = 0;
@@ -4293,7 +4292,7 @@
           let avgSum = 0;
           let avgCount = 0;
 
-          const classMap = {};
+          const classSet = new Set();
           const recentList = [];
 
           State.students.forEach((stu) => {
@@ -4303,11 +4302,7 @@
             else if (st.status === 'draft') draftCount += 1;
             else emptyCount += 1;
             if (st.avg !== null) { avgSum += st.avg; avgCount += 1; }
-
-            if (!classMap[stu.className]) classMap[stu.className] = { total: 0, final: 0 };
-            classMap[stu.className].total += 1;
-            if (st.status === 'final') classMap[stu.className].final += 1;
-
+            if (stu.className) classSet.add(stu.className);
             recentList.push({ student: stu, report: rep, stats: st });
           });
 
@@ -4319,7 +4314,6 @@
 
           const avgDisplay = avgCount > 0 ? (avgSum / avgCount).toFixed(1) : '-';
           const pctDone = totalStu > 0 ? Math.round((finalCount / totalStu) * 100) : 0;
-          const classEntries = Object.entries(classMap).sort((a, b) => a[0].localeCompare(b[0], 'id'));
 
           container.innerHTML = `
             <div class="tbs-stack">
@@ -4328,7 +4322,7 @@
                   <div>
                     <div class="tbs-stat-label">Total Murid</div>
                     <div class="tbs-stat-value">${totalStu}</div>
-                    <div class="tbs-stat-sub">${classEntries.length} rombongan belajar</div>
+                    <div class="tbs-stat-sub">${classSet.size} rombongan belajar</div>
                   </div>
                   <div class="tbs-stat-icon">${icon('users', 20)}</div>
                 </div>
@@ -4356,94 +4350,6 @@
                   </div>
                   <div class="tbs-stat-icon" style="background:var(--tbs-accent-soft);color:var(--tbs-accent);">${icon('award', 20)}</div>
                 </div>
-              </div>
-
-              <div class="tbs-grid-2">
-                <section class="tbs-panel">
-                  <div class="tbs-panel-head">
-                    <div>
-                      <h2>Progres Kelengkapan per Kelas</h2>
-                      <p>Semester ${Utils.escapeHtml(sem)} • ${Utils.getReportSubjects(State.subjects).length} dari ${State.subjects.length} mata pelajaran tampil di raport</p>
-                    </div>
-                  </div>
-                  <div class="tbs-panel-body">
-                    ${classEntries.length === 0 ? `<div class="tbs-empty" style="padding:24px 10px;"><p style="margin:0;">Belum ada data kelas. Tambahkan murid terlebih dahulu.</p></div>` :
-                      classEntries.map(([cls, info]) => {
-                        const pct = info.total > 0 ? Math.round((info.final / info.total) * 100) : 0;
-                        return `
-                          <div class="tbs-class-row">
-                            <div class="tbs-class-row-top">
-                              <strong>${Utils.escapeHtml(cls)}</strong>
-                              <span style="color:var(--tbs-muted);">${info.final} / ${info.total} final (${pct}%)</span>
-                            </div>
-                            <div class="tbs-progress-track">
-                              <div class="tbs-progress-fill" style="width:${pct}%;"></div>
-                            </div>
-                          </div>`;
-                      }).join('')}
-                  </div>
-                </section>
-
-                <section class="tbs-panel">
-                  <div class="tbs-panel-head">
-                    <div>
-                      <h2>Aksi Cepat</h2>
-                      <p>Pintasan tugas penyusunan dan cetak raport</p>
-                    </div>
-                  </div>
-                  <div class="tbs-panel-body" style="display:flex;flex-direction:column;gap:10px;">
-                    <div class="tbs-quick-item">
-                      <div>
-                        <strong style="display:block;font-size:13.5px;">Input Nilai &amp; Catatan</strong>
-                        <span style="font-size:12px;color:var(--tbs-muted);">Lengkapi nilai diniyyah dan deskripsi murid</span>
-                      </div>
-                      <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" data-dash-go="grades">Buka</button>
-                    </div>
-                    <div class="tbs-quick-item">
-                      <div>
-                        <strong style="display:block;font-size:13.5px;">Cetak Raport Massal</strong>
-                        <span style="font-size:12px;color:var(--tbs-muted);">Pratinjau &amp; cetak 1 murid per halaman ${Utils.escapeHtml(paperMeta.shortLabel)}</span>
-                      </div>
-                      <button type="button" class="tbs-btn tbs-btn-primary tbs-btn-sm" data-dash-go="print-batch">Cetak</button>
-                    </div>
-                    ${AuthService.can('subjects.write') ? `
-                      <div class="tbs-quick-item">
-                        <div>
-                          <strong style="display:block;font-size:13.5px;">Kelola Data Pelajaran</strong>
-                          <span style="font-size:12px;color:var(--tbs-muted);">${Utils.getReportSubjects(State.subjects).length} tampil di raport (${State.subjects.length} total mapel)</span>
-                        </div>
-                        <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" data-dash-go="subjects">Kelola</button>
-                      </div>
-                    ` : ''}
-                    ${AuthService.can('archives.manage') ? `
-                      <div class="tbs-quick-item">
-                        <div>
-                          <strong style="display:block;font-size:13.5px;">Arsipkan &amp; Mulai Raport Baru</strong>
-                          <span style="font-size:12px;color:var(--tbs-muted);">${State.archives.length > 0 ? `${State.archives.length} arsip tersimpan • Terakhir ${Utils.escapeHtml(Utils.formatDateLong(State.archives[0].archivedDate))}` : 'Simpan arsip raport lalu mulai periode terbaru'}</span>
-                        </div>
-                        <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" data-dash-go="archives">Buka</button>
-                      </div>
-                    ` : ''}
-                    ${AuthService.can('users.manage') ? `
-                      <div class="tbs-quick-item">
-                        <div>
-                          <strong style="display:block;font-size:13.5px;">Akun Guru &amp; Edit Password</strong>
-                          <span style="font-size:12px;color:var(--tbs-muted);">${State.users.length} akun terdaftar • Tambah guru atau ubah sandi</span>
-                        </div>
-                        <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" data-dash-go="users">Kelola</button>
-                      </div>
-                    ` : ''}
-                    ${AuthService.can('settings') ? `
-                      <div class="tbs-quick-item">
-                        <div>
-                          <strong style="display:block;font-size:13.5px;">Unggah Logo &amp; Atur Kop</strong>
-                          <span style="font-size:12px;color:var(--tbs-muted);">${(State.settings.logoLeft && State.settings.logoRight) ? 'Kedua logo sudah terpasang' : 'Area logo kosong tanpa frame hingga gambar diunggah'}</span>
-                        </div>
-                        <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" data-dash-go="settings-logo">Atur</button>
-                      </div>
-                    ` : ''}
-                  </div>
-                </section>
               </div>
 
               <section class="tbs-panel">
