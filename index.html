@@ -135,12 +135,12 @@
     }
 
     /* ============================================================
-       LOGIN VIEW — SINGLE CENTERED CARD
+       LOGIN VIEW — FULL-BLEED SCENIC BACKDROP & FLOATING CARD
        ============================================================ */
     @keyframes tbsLoginFadeUp {
       from {
         opacity: 0;
-        transform: translateY(12px) scale(0.985);
+        transform: translateY(14px) scale(0.985);
       }
       to {
         opacity: 1;
@@ -151,105 +151,115 @@
     .tbs-login-wrap {
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: var(--tbs-space-6) var(--tbs-space-4);
+      justify-content: flex-end;
+      padding: clamp(20px, 4.2vh, 46px) clamp(26px, 4.5vw, 84px);
       position: relative;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 14% 16%, rgba(20, 69, 61, 0.11) 0%, transparent 44%),
-        radial-gradient(circle at 86% 82%, rgba(180, 138, 62, 0.13) 0%, transparent 46%),
-        radial-gradient(circle at 84% 14%, rgba(20, 69, 61, 0.06) 0%, transparent 34%),
-        linear-gradient(160deg, #F3F6F4 0%, #EDF2EF 55%, #F6F4EE 100%);
+      background-color: #F4F9F6;
     }
 
-    .tbs-login-wrap::before {
-      content: "";
-      position: absolute;
+    .tbs-login-bg-img {
+      position: fixed;
       inset: 0;
-      background-image: radial-gradient(rgba(20, 69, 61, 0.085) 1px, transparent 1px);
-      background-size: 24px 24px;
-      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.65) 0%, transparent 82%);
-      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.65) 0%, transparent 82%);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left center;
+      z-index: 0;
       pointer-events: none;
+      user-select: none;
+      display: block;
     }
 
     .tbs-login-shell {
       position: relative;
       z-index: 1;
-      width: 100%;
-      max-width: 440px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(20, 69, 61, 0.12);
-      border-radius: 18px;
+      width: clamp(460px, 47.5vw, 840px);
+      min-height: min(87vh, 840px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 1px solid rgba(11, 93, 52, 0.05);
+      border-radius: 28px;
       overflow: hidden;
       box-shadow:
-        0 20px 50px rgba(20, 69, 61, 0.11),
-        0 4px 12px rgba(23, 28, 25, 0.05);
+        0 20px 56px rgba(15, 50, 32, 0.14),
+        0 4px 16px rgba(15, 50, 32, 0.06);
       animation: tbsLoginFadeUp 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
 
-    .tbs-login-accent-bar {
-      height: 5px;
-      background: linear-gradient(90deg, #14453D 0%, #1E6357 60%, #B48A3E 100%);
-    }
-
     .tbs-login-panel {
-      padding: 30px 32px 26px;
+      padding: clamp(32px, 4.8vh, 54px) clamp(36px, 4.4vw, 70px);
     }
 
     .tbs-login-hero {
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: clamp(20px, 3vh, 32px);
     }
 
     .tbs-login-emblem {
-      width: 54px;
-      height: 54px;
-      margin: 0 auto 14px;
-      border-radius: 15px;
-      background: linear-gradient(145deg, #14453D 0%, #1E5F54 100%);
-      color: #F7EAD0;
+      width: clamp(64px, 4.6vw, 80px);
+      height: clamp(64px, 4.6vw, 80px);
+      margin: 0 auto clamp(12px, 1.8vh, 18px);
+      border-radius: 18px;
+      background: #0B5D34;
+      color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow:
-        0 8px 20px rgba(20, 69, 61, 0.22),
-        inset 0 0 0 1px rgba(223, 192, 128, 0.35);
+      box-shadow: 0 10px 22px rgba(11, 93, 52, 0.24);
+    }
+
+    .tbs-login-emblem svg {
+      width: 52%;
+      height: 52%;
+    }
+
+    .tbs-login-brand {
+      margin: 0;
+      color: #141C18;
+      text-align: center;
+    }
+
+    .tbs-login-brand-main {
+      display: block;
+      font-size: clamp(28px, 2.5vw, 40px);
+      font-weight: 800;
+      letter-spacing: 0.015em;
+      line-height: 1.08;
+      color: #141C18;
+    }
+
+    .tbs-login-brand-sub {
+      display: block;
+      font-size: clamp(16px, 1.45vw, 22px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.28;
+      color: #1B241F;
+      margin-top: 3px;
     }
 
     .tbs-login-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
+      display: inline-block;
+      margin: clamp(14px, 2vh, 20px) auto clamp(12px, 1.6vh, 16px);
+      padding: 9px 30px;
       border-radius: 999px;
-      background: var(--tbs-primary-soft);
-      border: 1px solid var(--tbs-primary-border);
-      color: var(--tbs-primary);
-      font-size: 11px;
+      background: #DAF0E1;
+      color: #0E1F15;
+      font-size: clamp(15px, 1.42vw, 22px);
       font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .tbs-login-panel h1 {
-      margin: 0 0 5px;
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--tbs-text);
+      letter-spacing: 0;
       line-height: 1.25;
     }
 
     .tbs-login-sub {
-      margin: 0;
-      color: var(--tbs-muted);
-      font-size: 13px;
+      margin: 0 auto;
+      max-width: 410px;
+      color: #4D5B54;
+      font-size: clamp(14.5px, 1.18vw, 18px);
       line-height: 1.5;
     }
 
@@ -261,7 +271,7 @@
       border-radius: var(--tbs-radius-sm);
       font-size: 12px;
       line-height: 1.45;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border: 1px solid;
     }
 
@@ -277,10 +287,25 @@
       color: #881C1C;
     }
 
-    .tbs-mode-banner.is-prod {
-      background: var(--tbs-primary-soft);
-      border-color: var(--tbs-primary-border);
-      color: var(--tbs-primary);
+    .tbs-login-panel .tbs-field {
+      margin-bottom: clamp(16px, 2.2vh, 22px);
+    }
+
+    .tbs-login-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: clamp(14.5px, 1.15vw, 17px);
+      font-weight: 600;
+      color: #18221D;
+      margin-bottom: 8px;
+    }
+
+    .tbs-login-label svg {
+      width: 16px;
+      height: 16px;
+      color: #2E3D35;
+      flex-shrink: 0;
     }
 
     .tbs-input-icon-wrap {
@@ -291,41 +316,55 @@
 
     .tbs-input-icon-wrap .tbs-input-leading {
       position: absolute;
-      left: 12px;
-      color: var(--tbs-subtle);
+      left: 15px;
+      color: #5C6B63;
       display: flex;
       pointer-events: none;
       transition: color var(--tbs-transition);
     }
 
+    .tbs-input-icon-wrap .tbs-input-leading svg {
+      width: 20px;
+      height: 20px;
+    }
+
     .tbs-input-icon-wrap .tbs-input {
-      padding-left: 38px;
-      height: 42px;
-      border-radius: 9px;
-      background: var(--tbs-surface-alt);
+      padding-left: 46px;
+      height: clamp(48px, 5.6vh, 58px);
+      border-radius: 12px;
+      border: 1.5px solid #D3DCE0;
+      background: #FFFFFF;
+      font-size: clamp(14.5px, 1.15vw, 17px);
+      color: #18221D;
+    }
+
+    .tbs-input-icon-wrap .tbs-input::placeholder {
+      color: #7D8B84;
     }
 
     .tbs-input-icon-wrap .tbs-input.has-trailing {
-      padding-right: 40px;
+      padding-right: 48px;
     }
 
     .tbs-input-icon-wrap .tbs-input:focus {
+      border-color: #0B5D34;
       background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(11, 93, 52, 0.12);
     }
 
     .tbs-input-icon-wrap:focus-within .tbs-input-leading {
-      color: var(--tbs-primary);
+      color: #0B5D34;
     }
 
     .tbs-pass-toggle {
       position: absolute;
-      right: 6px;
-      width: 30px;
-      height: 30px;
+      right: 9px;
+      width: 38px;
+      height: 38px;
       border: none;
       background: transparent;
-      color: var(--tbs-muted);
-      border-radius: 7px;
+      color: #34423B;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -334,27 +373,84 @@
     }
 
     .tbs-pass-toggle:hover {
-      background: var(--tbs-primary-soft);
-      color: var(--tbs-primary);
+      background: #E8F5ED;
+      color: #0B5D34;
     }
 
-    .tbs-login-submit {
-      min-height: 44px;
-      border-radius: 10px;
-      font-size: 14px;
-      background: linear-gradient(135deg, #14453D 0%, #1C5C51 100%);
-      box-shadow: 0 6px 16px rgba(20, 69, 61, 0.2);
+    .tbs-login-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 4px 0 clamp(20px, 2.8vh, 28px);
+      font-size: clamp(14px, 1.1vw, 16px);
     }
 
-    .tbs-login-submit:hover:not(:disabled) {
-      background: linear-gradient(135deg, #0E342E 0%, #14453D 100%);
+    .tbs-login-remember {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #202C26;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tbs-login-remember input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: #0B5D34;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .tbs-app-root .tbs-login-forgot {
+      border: none;
+      background: transparent;
+      padding: 0;
+      color: #0B6B3B;
+      font-size: clamp(14px, 1.1vw, 16px);
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: color var(--tbs-transition);
+    }
+
+    .tbs-app-root .tbs-login-forgot:hover {
+      color: #084828;
+      text-decoration: underline;
+    }
+
+    .tbs-app-root .tbs-login-submit {
+      min-height: clamp(50px, 5.8vh, 62px);
+      border-radius: 12px;
+      font-size: clamp(16px, 1.3vw, 20px);
+      font-weight: 700;
+      background: #0B5D34;
+      color: #FFFFFF;
+      border: none;
+      gap: 10px;
+      box-shadow: 0 10px 22px rgba(11, 93, 52, 0.24);
+    }
+
+    .tbs-app-root .tbs-login-submit svg {
+      width: 21px;
+      height: 21px;
+      color: #FFFFFF;
+      stroke: #FFFFFF;
+    }
+
+    .tbs-app-root .tbs-login-submit:hover:not(:disabled) {
+      background: #084828;
+      color: #FFFFFF;
       transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(20, 69, 61, 0.25);
+      box-shadow: 0 12px 26px rgba(11, 93, 52, 0.3);
     }
 
     .tbs-demo-accounts {
-      margin-top: 20px;
-      padding-top: 16px;
+      margin-top: 18px;
+      padding-top: 14px;
       border-top: 1px dashed var(--tbs-border-strong);
     }
 
@@ -386,8 +482,8 @@
 
     .tbs-demo-chip:hover,
     .tbs-demo-chip.is-selected {
-      border-color: var(--tbs-primary);
-      background: var(--tbs-primary-soft);
+      border-color: #0B5D34;
+      background: #E8F5ED;
       transform: translateY(-1px);
     }
 
@@ -404,13 +500,10 @@
       margin-top: 2px;
     }
 
-    .tbs-login-foot {
-      position: relative;
-      z-index: 1;
-      margin-top: 16px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--tbs-muted);
+    .tbs-login-mobile-banner,
+    .tbs-login-mobile-footer,
+    .tbs-mobile-card-arch {
+      display: none;
     }
 
     /* ============================================================
@@ -1011,6 +1104,14 @@
       flex-shrink: 0;
     }
 
+    /* Mobile app dashboard & bottom nav (hidden on desktop) */
+    .tbs-mob-hero,
+    .tbs-mob-period-card,
+    .tbs-dash-mobile-list,
+    .tbs-mob-bottom-nav {
+      display: none;
+    }
+
     .tbs-progress-track {
       width: 100%;
       height: 7px;
@@ -1168,6 +1269,47 @@
 
     .tbs-grade-card.is-filled {
       border-left-color: var(--tbs-primary);
+    }
+
+    .tbs-grade-card.is-excluded {
+      opacity: 0.68;
+      border-left-color: var(--tbs-border);
+      background: var(--tbs-surface-alt);
+    }
+
+    .tbs-grade-card.is-excluded .tbs-grade-card-body {
+      pointer-events: none;
+      opacity: 0.62;
+    }
+
+    .tbs-grade-include-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--tbs-border-strong);
+      background: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--tbs-text);
+      cursor: pointer;
+      user-select: none;
+      transition: all var(--tbs-transition);
+    }
+
+    .tbs-grade-include-toggle.is-on {
+      border-color: var(--tbs-primary-border);
+      background: var(--tbs-primary-soft);
+      color: var(--tbs-primary);
+    }
+
+    .tbs-grade-include-toggle input {
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      accent-color: var(--tbs-primary);
+      cursor: pointer;
     }
 
     .tbs-grade-card.is-invalid {
@@ -2073,10 +2215,669 @@
       }
     }
 
-    @media (max-width: 780px) {
-      .tbs-login-panel {
-        padding: 26px 22px 22px;
+    @media (max-width: 900px), (hover: none) and (pointer: coarse) and (max-width: 1024px) and (orientation: portrait) {
+      .tbs-login-wrap {
+        min-height: 100vh;
+        min-height: 100dvh;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0;
+        background: linear-gradient(180deg, #E8F6ED 0%, #E1F3E7 58%, #EBF7EF 100%);
       }
+      .tbs-login-bg-img {
+        display: none;
+      }
+      .tbs-login-mobile-banner {
+        display: block;
+        width: 100%;
+        height: clamp(212px, 51vw, 300px);
+        position: relative;
+        flex-shrink: 0;
+        overflow: hidden;
+        background-color: #D2EEDB;
+      }
+      .tbs-login-mobile-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+        pointer-events: none;
+        user-select: none;
+      }
+      .tbs-login-mobile-banner::after {
+        display: none;
+      }
+      .tbs-login-shell {
+        width: calc(100% - 34px);
+        min-width: 0;
+        min-height: auto;
+        display: block;
+        max-width: 420px;
+        margin: -50px auto 0;
+        border-radius: 26px;
+        overflow: visible;
+        background: #FFFFFF;
+        border: 1px solid rgba(11, 93, 52, 0.05);
+        box-shadow:
+          0 16px 38px rgba(11, 75, 42, 0.11),
+          0 4px 12px rgba(11, 75, 42, 0.05);
+      }
+      .tbs-mobile-card-arch {
+        display: block;
+        position: absolute;
+        top: -24px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 136px;
+        height: 28px;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .tbs-login-panel {
+        position: relative;
+        z-index: 2;
+        padding: 0 24px 26px;
+      }
+      .tbs-login-panel .tbs-field {
+        margin-bottom: 14px;
+      }
+      .tbs-login-hero {
+        margin-bottom: 18px;
+      }
+      .tbs-login-emblem {
+        position: relative;
+        top: -16px;
+        margin: 0 auto -6px;
+        width: 58px;
+        height: 58px;
+        border-radius: 15px;
+        background: #0B5D34;
+        box-shadow: 0 6px 14px rgba(11, 93, 52, 0.2);
+      }
+      .tbs-login-brand-main {
+        color: #0B5D34;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+      }
+      .tbs-login-brand-sub {
+        color: #16261E;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        margin-top: 2px;
+      }
+      .tbs-login-kicker {
+        background: #DAF0E1;
+        color: #0C1E14;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 7px 22px;
+        margin: 10px auto 10px;
+      }
+      .tbs-login-sub {
+        font-size: 13.5px;
+        color: #4A5A52;
+        max-width: 295px;
+        line-height: 1.45;
+      }
+      .tbs-login-label {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .tbs-input-icon-wrap .tbs-input {
+        height: 46px;
+        padding-left: 42px;
+        font-size: 14.5px;
+        border-radius: 11px;
+        border: 1.3px solid #D3DBD7;
+      }
+      .tbs-login-options {
+        margin: 4px 0 20px;
+        font-size: 13.5px;
+      }
+      .tbs-login-remember input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+      }
+      .tbs-app-root .tbs-login-forgot {
+        font-size: 13.5px;
+        color: #0B6B3B;
+      }
+      .tbs-app-root .tbs-login-submit {
+        min-height: 50px;
+        border-radius: 14px;
+        font-size: 16px;
+        background: #0C5F35;
+        color: #FFFFFF;
+      }
+      .tbs-login-mobile-footer {
+        display: block;
+        width: 100%;
+        margin-top: auto;
+        padding-top: 20px;
+        position: relative;
+        text-align: center;
+        overflow: hidden;
+      }
+      .tbs-mobile-wave-svg {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 106px;
+        display: block;
+        pointer-events: none;
+      }
+      .tbs-mobile-footer-inner {
+        position: relative;
+        z-index: 1;
+        padding: 12px 16px 22px;
+      }
+      .tbs-mobile-mosque-icon {
+        display: inline-block;
+        color: #136139;
+        margin-bottom: 2px;
+      }
+      .tbs-mobile-footer-title {
+        font-size: 15.5px;
+        font-weight: 700;
+        color: #0B5D34;
+        line-height: 1.3;
+      }
+      .tbs-mobile-footer-sub {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 4px;
+        font-size: 12.5px;
+        color: #4D5F55;
+      }
+      .tbs-mobile-footer-sub::before,
+      .tbs-mobile-footer-sub::after {
+        content: "";
+        width: 24px;
+        height: 1px;
+        background: #9BB4A6;
+      }
+
+      /* Mobile App Shell & Dashboard UI/UX */
+      .tbs-shell {
+        background: #F4F7F5;
+      }
+      .tbs-shell.is-dash-route .tbs-topbar {
+        display: none;
+      }
+      .tbs-shell .tbs-content {
+        padding: 14px 14px calc(92px + env(safe-area-inset-bottom, 0px));
+      }
+      .tbs-shell.is-dash-route .tbs-content {
+        padding: 0 0 calc(92px + env(safe-area-inset-bottom, 0px));
+      }
+      .tbs-dash-body-pad {
+        padding: 0 14px;
+      }
+
+      .tbs-mob-hero {
+        display: block;
+        position: relative;
+        overflow: hidden;
+        padding: 16px 16px 46px;
+        background: linear-gradient(112deg, #05582B 0%, #0A7439 46%, #45B047 100%);
+        color: #FFFFFF;
+      }
+      .tbs-mob-hero-img {
+        position: absolute;
+        right: -22px;
+        top: 0;
+        width: 68%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 34% 16%;
+        pointer-events: none;
+        user-select: none;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 22%, rgba(0, 0, 0, 0.9) 48%, #000 72%);
+        mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 22%, rgba(0, 0, 0, 0.9) 48%, #000 72%);
+      }
+      .tbs-mob-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(95deg, rgba(4, 78, 38, 0.88) 0%, rgba(7, 102, 49, 0.72) 42%, rgba(7, 102, 49, 0.08) 68%, transparent 100%);
+        pointer-events: none;
+      }
+      .tbs-mob-hero-content {
+        position: relative;
+        z-index: 2;
+      }
+      .tbs-mob-hero-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .tbs-mob-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .tbs-mob-brand-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #FFFFFF;
+        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.16));
+      }
+      .tbs-mob-brand-text strong {
+        display: block;
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        line-height: 1.05;
+        color: #FFFFFF;
+      }
+      .tbs-mob-brand-text span {
+        display: block;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: rgba(255, 255, 255, 0.92);
+        margin-top: 2px;
+      }
+      .tbs-app-root .tbs-mob-avatar-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        border: 2px solid rgba(255, 255, 255, 0.92);
+        background: #DFF4E6;
+        color: #0B5D34;
+        font-size: 13px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+        padding: 0;
+        flex-shrink: 0;
+      }
+      .tbs-mob-greeting {
+        max-width: 66%;
+      }
+      .tbs-mob-greeting-hello {
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.25;
+        color: rgba(255, 255, 255, 0.96);
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+      }
+      .tbs-mob-greeting-name {
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.22;
+        color: #FFFFFF;
+        text-shadow: 0 1px 5px rgba(0, 0, 0, 0.18);
+        word-break: break-word;
+      }
+      .tbs-mob-greeting-sub {
+        margin-top: 5px;
+        font-size: 12px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .tbs-mob-period-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        position: relative;
+        z-index: 3;
+        margin: -26px 14px 14px;
+        padding: 11px 14px;
+        background: #FFFFFF;
+        border-radius: 18px;
+        border: 1px solid rgba(11, 93, 52, 0.06);
+        box-shadow: 0 8px 22px rgba(10, 56, 30, 0.08);
+      }
+      .tbs-app-root .tbs-mob-period-btn {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: none;
+        background: transparent;
+        padding: 2px 6px 2px 0;
+        text-align: left;
+        cursor: pointer;
+        color: #132019;
+      }
+      .tbs-mob-period-cal {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: #E8F6EE;
+        color: #0B6B3B;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .tbs-mob-period-meta {
+        flex: 1;
+        min-width: 0;
+      }
+      .tbs-mob-period-meta strong {
+        display: block;
+        font-size: 14.5px;
+        font-weight: 700;
+        color: #122119;
+        line-height: 1.2;
+      }
+      .tbs-mob-period-meta span {
+        display: block;
+        font-size: 11.5px;
+        color: #5C6C64;
+        margin-top: 1px;
+      }
+      .tbs-mob-period-chev {
+        color: #4A5A52;
+        display: flex;
+        flex-shrink: 0;
+      }
+      .tbs-mob-mode-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .tbs-mob-mode-pill.is-prod {
+        background: #E3F6EA;
+        color: #0E6A37;
+      }
+      .tbs-mob-mode-pill.is-prod::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #16A34A;
+      }
+      .tbs-mob-mode-pill.is-preview {
+        background: #FEF3C7;
+        color: #92400E;
+      }
+      .tbs-mob-mode-pill.is-preview::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #D97706;
+      }
+
+      /* 2x2 Pastel KPI Cards on Mobile */
+      .tbs-grid-4.tbs-dash-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 11px;
+      }
+      .tbs-dash-kpi-grid .tbs-stat-card {
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 13px 12px;
+        border-radius: 18px;
+        gap: 10px;
+        box-shadow: 0 4px 14px rgba(15, 45, 28, 0.05);
+        cursor: pointer;
+      }
+      .tbs-dash-kpi-grid .tbs-stat-card.is-kpi-green {
+        background: #EEF8F1;
+        border-color: #DDF0E3;
+      }
+      .tbs-dash-kpi-grid .tbs-stat-card.is-kpi-blue {
+        background: #EEF6FD;
+        border-color: #DCEBF9;
+      }
+      .tbs-dash-kpi-grid .tbs-stat-card.is-kpi-amber {
+        background: #FDF7EC;
+        border-color: #F6E9CE;
+      }
+      .tbs-dash-kpi-grid .tbs-stat-card.is-kpi-rose {
+        background: #FDF1F2;
+        border-color: #F8DFE2;
+      }
+      .tbs-dash-kpi-grid .tbs-stat-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+      }
+      .tbs-dash-kpi-grid .tbs-stat-card.is-kpi-green .tbs-stat-icon {
+        background: #D4F1DD !important;
+        color: #0E7A3E !important;
+      }
+      .tbs-dash-kpi-grid .tbs-stat-card.is-kpi-blue .tbs-stat-icon {
+        background: #D5EBFA !important;
+        color: #0277BD !important;
+      }
+      .tbs-dash-kpi-grid .tbs-stat-card.is-kpi-amber .tbs-stat-icon {
+        background: #FBE9C6 !important;
+        color: #C77700 !important;
+      }
+      .tbs-dash-kpi-grid .tbs-stat-card.is-kpi-rose .tbs-stat-icon {
+        background: #FADCE0 !important;
+        color: #D32F2F !important;
+      }
+      .tbs-dash-kpi-grid .tbs-stat-label {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #1F2D26;
+        margin-bottom: 2px;
+        line-height: 1.2;
+      }
+      .tbs-dash-kpi-grid .tbs-stat-value {
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 1.1;
+        color: #0E1913;
+      }
+      .tbs-dash-kpi-grid .tbs-stat-sub {
+        font-size: 10.5px;
+        color: #55665D;
+        margin-top: 3px;
+        line-height: 1.25;
+      }
+
+      /* Mobile Status Rapor Murid Native Card List */
+      .tbs-dash-desktop-panel {
+        display: none;
+      }
+      .tbs-dash-mobile-list {
+        display: block;
+        background: #FFFFFF;
+        border-radius: 22px;
+        border: 1px solid rgba(11, 93, 52, 0.06);
+        box-shadow: 0 6px 20px rgba(10, 50, 28, 0.05);
+        padding: 15px 14px 6px;
+      }
+      .tbs-mob-list-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .tbs-mob-list-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .tbs-mob-list-badge-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        background: linear-gradient(145deg, #22C55E 0%, #0E7A3E 100%);
+        color: #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 10px rgba(14, 122, 62, 0.22);
+      }
+      .tbs-mob-list-title-wrap h2 {
+        margin: 0;
+        font-size: 15.5px;
+        font-weight: 800;
+        color: #122019;
+        line-height: 1.2;
+      }
+      .tbs-mob-list-title-wrap p {
+        margin: 2px 0 0;
+        font-size: 11.5px;
+        color: #627169;
+      }
+      .tbs-app-root .tbs-mob-see-all {
+        border: none;
+        background: #E4F5EA;
+        color: #0B6B3B;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 7px 12px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .tbs-mob-student-row {
+        width: 100%;
+        border: none;
+        border-top: 1px solid #EEF2EF;
+        background: transparent;
+        padding: 12px 2px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        text-align: left;
+        cursor: pointer;
+      }
+      .tbs-mob-student-row:first-child {
+        border-top: none;
+      }
+      .tbs-mob-stu-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 999px;
+        background: #E7F5EC;
+        color: #137A43;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .tbs-mob-stu-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .tbs-mob-stu-info strong {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: #132019;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .tbs-mob-stu-info span {
+        display: block;
+        font-size: 11.5px;
+        color: #627169;
+        margin-top: 1px;
+      }
+      .tbs-mob-stu-pill {
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .tbs-mob-stu-pill.is-final {
+        background: #E1F5E8;
+        color: #0E6B38;
+      }
+      .tbs-mob-stu-pill.is-draft {
+        background: #FDF3DA;
+        color: #A16207;
+      }
+      .tbs-mob-stu-pill.is-empty {
+        background: #E5F1FA;
+        color: #0F5288;
+      }
+      .tbs-mob-stu-arrow {
+        color: #7D8B84;
+        display: flex;
+        flex-shrink: 0;
+      }
+
+      /* Floating Bottom Navigation Dock on Mobile */
+      .tbs-mob-bottom-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 35;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(11, 93, 52, 0.08);
+        border-radius: 22px 22px 0 0;
+        box-shadow: 0 -6px 24px rgba(10, 48, 26, 0.08);
+        padding: 8px 8px max(10px, env(safe-area-inset-bottom, 10px));
+      }
+      .tbs-app-root .tbs-mob-nav-btn {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        background: transparent;
+        color: #5C6B63;
+        padding: 7px 4px 6px;
+        border-radius: 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.1;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+      .tbs-app-root .tbs-mob-nav-btn.is-active {
+        background: #E3F5E9;
+        color: #0B6B3B;
+        font-weight: 700;
+      }
+      .tbs-app-root .tbs-mob-nav-btn svg {
+        width: 21px;
+        height: 21px;
+      }
+    }
+
+    @media (max-width: 780px) {
       .tbs-demo-grid {
         grid-template-columns: repeat(3, 1fr);
       }
@@ -2086,6 +2887,9 @@
       }
       .tbs-grid-4 {
         grid-template-columns: 1fr;
+      }
+      .tbs-grid-4.tbs-dash-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       }
       .tbs-hide-sm {
         display: none !important;
@@ -2198,6 +3002,13 @@
         INACTIVITY_TIMEOUT_MS: 10 * 60 * 1000
       };
 
+      const LOGIN_ART = {
+        desktop: 'login-bg-desktop.jpg',
+        mobile: 'login-bg-mobile.jpg',
+        desktopFallback: 'data:image/jpeg;base64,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',
+        mobileFallback: 'data:image/jpeg;base64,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'
+      };
+
       /* ============================================================
          2. CONSTANTS & DEFAULT SEED DATA (ISOLATED FOR PREVIEW MODE)
          ============================================================ */
@@ -2238,6 +3049,9 @@
         coachLabel: 'Boarding Coach',
         coachName: 'Muhammad Ulinnuha, S.Ag',
         coachNiy: 'NIY. 0201 1025 030500',
+        coachList: [
+          { id: 'coach_1', name: 'Muhammad Ulinnuha, S.Ag', niy: 'NIY. 0201 1025 030500', checked: true }
+        ],
         logoLeft: '',
         logoRight: '',
         defaultShowKop: true
@@ -2418,15 +3232,54 @@
           return `${studentId}__${semester}`;
         },
 
-        getReportSubjects(subjects) {
+        getReportSubjects(subjects, report) {
+          const scores = report && report.scores ? report.scores : null;
           return (subjects || [])
-            .filter((subj) => subj && subj.includeInReport !== false)
+            .filter((subj) => {
+              if (!subj) return false;
+              if (scores && scores[subj.id] && scores[subj.id].includeInReport === false) {
+                return false;
+              }
+              return true;
+            })
             .slice()
             .sort((a, b) => a.order - b.order);
         },
 
+        getCoachList(settings) {
+          const cfg = settings || State.settings || DEFAULT_SETTINGS;
+          if (Array.isArray(cfg.coachList)) {
+            return cfg.coachList
+              .filter((c) => c && (String(c.name || '').trim() || String(c.niy || '').trim()))
+              .map((c, idx) => ({
+                id: String(c.id || `coach_${idx + 1}`),
+                name: String(c.name || '').trim(),
+                niy: String(c.niy || '').trim(),
+                checked: c.checked !== false
+              }));
+          }
+          if (cfg.coachName || cfg.coachNiy) {
+            return [{
+              id: 'coach_1',
+              name: String(cfg.coachName || '').trim(),
+              niy: String(cfg.coachNiy || '').trim(),
+              checked: true
+            }];
+          }
+          return [];
+        },
+
+        getSelectedCoaches(settings, report) {
+          const list = this.getCoachList(settings);
+          if (report && Array.isArray(report.coachIds)) {
+            const idSet = new Set(report.coachIds.map(String));
+            return list.filter((c) => idSet.has(c.id));
+          }
+          return list.filter((c) => c.checked !== false);
+        },
+
         getReportStats(report, subjects) {
-          const activeSubjects = this.getReportSubjects(subjects);
+          const activeSubjects = this.getReportSubjects(subjects, report);
           const total = activeSubjects.length;
           if (!report || !report.scores) {
             return { filled: 0, total, avg: null, status: 'empty' };
@@ -2536,6 +3389,7 @@
         printer: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
         settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
         logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+        logIn: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>',
         menu: '<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',
         x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
         plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
@@ -2565,7 +3419,9 @@
         arrowRight: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
         calendar: '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
         key: '<path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>',
-        userPlus: '<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/>'
+        userPlus: '<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/>',
+        home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+        barChart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>'
       };
 
       function icon(name, size = 18) {
@@ -2665,6 +3521,10 @@
               parsed.settings.topSpaceCm = 3;
               parsed.settings.layoutRev = 2;
               delete parsed.settings.showLogoFrameOnPrint;
+              dirty = true;
+            }
+            if (!Array.isArray(parsed.settings.coachList)) {
+              parsed.settings.coachList = Utils.getCoachList(parsed.settings);
               dirty = true;
             }
             if (!Array.isArray(parsed.subjects)) {
@@ -3595,7 +4455,7 @@
             : 3;
           const topSpaceMm = Math.round(topSpaceCm * 100) / 10;
 
-          const list = Utils.getReportSubjects(subjects || State.subjects);
+          const list = Utils.getReportSubjects(subjects || State.subjects, report);
           const safeLeft = Utils.sanitizeImageUrl(cfg.logoLeft);
           const safeRight = Utils.sanitizeImageUrl(cfg.logoRight);
           const hasAnyLogo = Boolean(safeLeft || safeRight);
@@ -3626,6 +4486,13 @@
 
           const noteText = report && report.note ? report.note : '';
           const cityDate = [cfg.city, cfg.reportDate].filter(Boolean).join(', ');
+          const selectedCoaches = Utils.getSelectedCoaches(cfg, report);
+          const coachesHtml = selectedCoaches.map((c, idx) => `
+            <div style="${idx > 0 ? 'margin-top:2.5mm;' : ''}">
+              <div class="tbs-rp-sign-name">${Utils.escapeHtml(c.name)}</div>
+              ${c.niy ? `<div class="tbs-rp-sign-niy">${Utils.escapeHtml(c.niy)}</div>` : ''}
+            </div>
+          `).join('');
 
           return `
             <article class="tbs-paper ${meta.cssClass}" style="padding-top:${topSpaceMm}mm;" data-student-id="${Utils.escapeHtml(student.id)}">
@@ -3704,8 +4571,7 @@
                           <div class="tbs-rp-sign-niy">${Utils.escapeHtml(cfg.headNiy)}</div>
                         </td>
                         <td class="tbs-rp-sign-c3">
-                          <div class="tbs-rp-sign-name">${Utils.escapeHtml(cfg.coachName)}</div>
-                          <div class="tbs-rp-sign-niy">${Utils.escapeHtml(cfg.coachNiy)}</div>
+                          ${coachesHtml}
                         </td>
                       </tr>
                     </tbody>
@@ -4026,6 +4892,11 @@
           const container = document.getElementById('tbs-login-view');
           const isPreview = APP_CONFIG.IS_PREVIEW;
           const gasReady = Utils.isGasUrlConfigured();
+          const rememberKey = 'tbs_remember_username';
+          let savedUser = '';
+          try {
+            savedUser = localStorage.getItem(rememberKey) || '';
+          } catch (_) {}
 
           let bannerHtml = '';
           if (isPreview) {
@@ -4040,49 +4911,59 @@
                 <span style="display:flex;margin-top:1px;flex-shrink:0;">${icon('alert', 16)}</span>
                 <div><strong>Mode Production: GAS_URL belum dikonfigurasi.</strong> Isi URL Web App Google Apps Script pada <code>APP_CONFIG.GAS_URL</code> di file <code>index.html</code>.</div>
               </div>`;
-          } else {
-            bannerHtml = `
-              <div class="tbs-mode-banner is-prod">
-                <span style="display:flex;margin-top:1px;flex-shrink:0;">${icon('checkCircle', 16)}</span>
-                <div><strong>Mode Production Aktif.</strong> Login dan data terhubung ke backend eksternal Google Apps Script.</div>
-              </div>`;
           }
 
           container.innerHTML = `
             <div class="tbs-login-wrap">
+              <img id="tbs-login-bg-img" class="tbs-login-bg-img" src="${LOGIN_ART.desktop}" alt="" draggable="false">
+              <div class="tbs-login-mobile-banner" aria-hidden="true">
+                <img id="tbs-login-mobile-img" class="tbs-login-mobile-img" src="${LOGIN_ART.mobile}" alt="" draggable="false">
+              </div>
               <div class="tbs-login-shell">
-                <div class="tbs-login-accent-bar"></div>
+                <svg class="tbs-mobile-card-arch" viewBox="0 0 136 28" aria-hidden="true">
+                  <path d="M0,28 C28,28 36,2 68,2 C100,2 108,28 136,28 Z" fill="#FFFFFF"/>
+                </svg>
                 <div class="tbs-login-panel">
                   <div class="tbs-login-hero">
-                    <div class="tbs-login-emblem">${icon('bookOpen', 24)}</div>
-                    <div class="tbs-login-kicker">Teladan Boarding School</div>
-                    <h1>E-Raport Diniyyah &amp; Boarding</h1>
-                    <p class="tbs-login-sub">Masuk untuk mengelola nilai, arsip, dan cetak raport resmi.</p>
+                    <div class="tbs-login-emblem">${icon('bookOpen', 28)}</div>
+                    <h1 class="tbs-login-brand">
+                      <span class="tbs-login-brand-main">TELADAN</span>
+                      <span class="tbs-login-brand-sub">BOARDING SCHOOL</span>
+                    </h1>
+                    <div class="tbs-login-kicker">E-Raport Diniyyah &amp; Boarding</div>
+                    <p class="tbs-login-sub">Sistem digital untuk mengelola nilai,<br>arsip, dan cetak rapor resmi santri.</p>
                   </div>
 
                   ${bannerHtml}
 
                   <form id="tbs-login-form" novalidate>
                     <div class="tbs-field">
-                      <label for="tbs-login-user">Username</label>
+                      <label for="tbs-login-user" class="tbs-login-label">${icon('user', 14)}<span>Username</span></label>
                       <div class="tbs-input-icon-wrap">
-                        <span class="tbs-input-leading">${icon('user', 16)}</span>
-                        <input id="tbs-login-user" class="tbs-input" type="text" autocomplete="username" placeholder="Masukkan username" required>
+                        <span class="tbs-input-leading">${icon('user', 17)}</span>
+                        <input id="tbs-login-user" class="tbs-input" type="text" autocomplete="username" placeholder="Masukkan username" value="${Utils.escapeHtml(savedUser)}" required>
                       </div>
                     </div>
                     <div class="tbs-field">
-                      <label for="tbs-login-pass">Kata Sandi</label>
+                      <label for="tbs-login-pass" class="tbs-login-label">${icon('lock', 14)}<span>Kata Sandi</span></label>
                       <div class="tbs-input-icon-wrap">
-                        <span class="tbs-input-leading">${icon('lock', 16)}</span>
+                        <span class="tbs-input-leading">${icon('lock', 17)}</span>
                         <input id="tbs-login-pass" class="tbs-input has-trailing" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
                         <button type="button" class="tbs-pass-toggle" id="tbs-toggle-pass" aria-label="Tampilkan kata sandi" title="Tampilkan / sembunyikan kata sandi">
-                          ${icon('eye', 16)}
+                          ${icon('eye', 18)}
                         </button>
                       </div>
                     </div>
+                    <div class="tbs-login-options">
+                      <label class="tbs-login-remember">
+                        <input type="checkbox" id="tbs-login-remember" ${savedUser ? 'checked' : ''}>
+                        <span>Ingat saya</span>
+                      </label>
+                      <button type="button" class="tbs-login-forgot" id="tbs-forgot-pass">Lupa kata sandi?</button>
+                    </div>
                     <div id="tbs-login-error" class="tbs-field-error tbs-hidden" style="margin-bottom:12px;"></div>
                     <button type="submit" class="tbs-btn tbs-btn-primary tbs-btn-full tbs-login-submit" ${(!isPreview && !gasReady) ? 'disabled' : ''}>
-                      <span>Masuk ke Aplikasi</span>${icon('arrowRight', 16)}
+                      ${icon('logIn', 18)}<span>Masuk ke Aplikasi</span>
                     </button>
                   </form>
 
@@ -4104,9 +4985,37 @@
                   ` : ''}
                 </div>
               </div>
-              <div class="tbs-login-foot">Sistem E-Raport Digital • Teladan Boarding School</div>
+              <div class="tbs-login-mobile-footer" aria-hidden="true">
+                <svg class="tbs-mobile-wave-svg" viewBox="0 0 400 104" preserveAspectRatio="none">
+                  <path d="M0,48 C65,12 135,58 205,28 C275,-2 335,42 400,20 L400,104 L0,104 Z" fill="#CFEAD8" opacity="0.72"/>
+                  <path d="M0,32 C72,62 145,14 230,42 C300,64 352,26 400,38 L400,104 L0,104 Z" fill="#DCEFE2" opacity="0.88"/>
+                </svg>
+                <div class="tbs-mobile-footer-inner">
+                  <span class="tbs-mobile-mosque-icon">
+                    <svg width="46" height="26" viewBox="0 0 64 36" fill="currentColor">
+                      <path d="M32 1l1.2 3.2c2.8 1.5 5 4.2 5.4 7.4h1.4v3.4h2.5v-4.2c1.4-.9 2.4-2.3 2.7-4 .5 1.7 1.5 3.1 2.7 4v4.2h2.2V9.5L51.3 6l1.2 3.5V22h3.5v13H8V22h3.5V9.5L12.7 6l1.2 3.5v5.5h2.2v-4.2c1.2-.9 2.2-2.3 2.7-4 .3 1.7 1.3 3.1 2.7 4V15H24v-3.4h1.4c.4-3.2 2.6-5.9 5.4-7.4L32 1z"/>
+                    </svg>
+                  </span>
+                  <div class="tbs-mobile-footer-title">Teladan Boarding School</div>
+                  <div class="tbs-mobile-footer-sub">Sistem E-Raport Digital</div>
+                </div>
+              </div>
             </div>
           `;
+
+          const wireLoginFallback = (imgId, fallbackSrc) => {
+            const img = document.getElementById(imgId);
+            if (!img || !fallbackSrc) return;
+            const applyFallback = () => {
+              if (img.dataset.fallbackApplied) return;
+              img.dataset.fallbackApplied = '1';
+              img.src = fallbackSrc;
+            };
+            img.addEventListener('error', applyFallback);
+            if (img.complete && img.naturalWidth === 0) applyFallback();
+          };
+          wireLoginFallback('tbs-login-bg-img', LOGIN_ART.desktopFallback);
+          wireLoginFallback('tbs-login-mobile-img', LOGIN_ART.mobileFallback);
 
           const passInp = document.getElementById('tbs-login-pass');
           const togglePassBtn = document.getElementById('tbs-toggle-pass');
@@ -4114,8 +5023,23 @@
             togglePassBtn.addEventListener('click', () => {
               const show = passInp.type === 'password';
               passInp.type = show ? 'text' : 'password';
-              togglePassBtn.innerHTML = icon(show ? 'eyeOff' : 'eye', 16);
+              togglePassBtn.innerHTML = icon(show ? 'eyeOff' : 'eye', 18);
               togglePassBtn.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+            });
+          }
+
+          const forgotBtn = document.getElementById('tbs-forgot-pass');
+          if (forgotBtn) {
+            forgotBtn.addEventListener('click', () => {
+              Modal.open({
+                title: 'Lupa Kata Sandi?',
+                bodyHtml: `
+                  <div style="font-size:13.5px;line-height:1.6;color:var(--tbs-text);">
+                    <p style="margin-top:0;">Untuk menjaga keamanan data raport santri, perubahan atau reset kata sandi hanya dilakukan oleh <strong>Administrator</strong>.</p>
+                    <p style="margin-bottom:0;color:var(--tbs-muted);">Silakan hubungi Admin E-Raport / Penanggungjawab Boarding untuk mengatur ulang kata sandi melalui menu <strong>Akun Guru &amp; Sandi</strong>.</p>
+                  </div>`,
+                footerHtml: `<button type="button" class="tbs-btn tbs-btn-primary" onclick="Modal.close()">Mengerti</button>`
+              });
             });
           }
 
@@ -4135,6 +5059,7 @@
             errBox.classList.add('tbs-hidden');
             const username = document.getElementById('tbs-login-user').value.trim();
             const password = document.getElementById('tbs-login-pass').value;
+            const remember = document.getElementById('tbs-login-remember').checked;
             if (!username || !password) {
               errBox.textContent = 'Username dan kata sandi wajib diisi.';
               errBox.classList.remove('tbs-hidden');
@@ -4148,6 +5073,10 @@
                 errBox.classList.remove('tbs-hidden');
                 return;
               }
+              try {
+                if (remember) localStorage.setItem(rememberKey, username);
+                else localStorage.removeItem(rememberKey);
+              } catch (_) {}
               AuthService.saveSession(res.data.token, res.data.user, res.data.user.role === ROLES.WALI ? 'portal' : 'dashboard');
               await App.loadBootstrap();
               ActivityMonitor.start();
@@ -4193,8 +5122,16 @@
             ? `<span class="tbs-badge tbs-badge-preview">Preview Mode</span>`
             : `<span class="tbs-badge tbs-badge-prod">Production</span>`;
 
+          const mobileBottomNavItems = [
+            { id: 'dashboard', label: 'Beranda', icon: 'home', perm: 'dashboard' },
+            { id: 'students', label: 'Murid', icon: 'users', perm: 'students.view' },
+            { id: 'subjects', label: 'Pelajaran', icon: 'bookOpen', perm: 'subjects.view' },
+            { id: 'grades', label: 'Nilai', icon: 'edit', perm: 'grades.edit' },
+            { id: 'print', label: 'Rapor', icon: 'printer', perm: 'print' }
+          ].filter((item) => AuthService.can(item.perm));
+
           shell.innerHTML = `
-            <div class="tbs-shell">
+            <div class="tbs-shell ${State.route === 'dashboard' ? 'is-dash-route' : ''}">
               <div class="tbs-sidebar-overlay ${State.sidebarOpen ? 'is-open' : ''}" id="tbs-sidebar-overlay"></div>
               <aside class="tbs-sidebar ${State.sidebarOpen ? 'is-open' : ''}" aria-label="Navigasi utama">
                 <div class="tbs-sidebar-head">
@@ -4253,6 +5190,15 @@
 
                 <main class="tbs-content ${State.route === 'print' ? 'is-wide' : ''}" id="tbs-main-content"></main>
               </div>
+
+              <nav class="tbs-mob-bottom-nav" aria-label="Navigasi bawah">
+                ${mobileBottomNavItems.map((item) => `
+                  <button type="button" class="tbs-mob-nav-btn ${State.route === item.id ? 'is-active' : ''}" data-nav="${item.id}">
+                    ${icon(item.icon, 21)}
+                    <span>${Utils.escapeHtml(item.label)}</span>
+                  </button>
+                `).join('')}
+              </nav>
             </div>
           `;
 
@@ -4314,11 +5260,53 @@
 
           const avgDisplay = avgCount > 0 ? (avgSum / avgCount).toFixed(1) : '-';
           const pctDone = totalStu > 0 ? Math.round((finalCount / totalStu) * 100) : 0;
+          const mobileStatusPill = (st) => {
+            if (st.status === 'final') return `<span class="tbs-mob-stu-pill is-final">Final (${st.filled}/${st.total})</span>`;
+            if (st.status === 'draft') return `<span class="tbs-mob-stu-pill is-draft">Draf (${st.filled}/${st.total})</span>`;
+            return `<span class="tbs-mob-stu-pill is-empty">Belum Diisi (0/${st.total})</span>`;
+          };
 
           container.innerHTML = `
-            <div class="tbs-stack">
-              <div class="tbs-grid-4">
-                <div class="tbs-stat-card">
+            <div class="tbs-mob-hero">
+              <img id="tbs-mob-hero-img" class="tbs-mob-hero-img" src="${LOGIN_ART.mobile}" alt="" draggable="false">
+              <div class="tbs-mob-hero-content">
+                <div class="tbs-mob-hero-top">
+                  <div class="tbs-mob-brand">
+                    <span class="tbs-mob-brand-icon">${icon('bookOpen', 26)}</span>
+                    <div class="tbs-mob-brand-text">
+                      <strong>TELADAN</strong>
+                      <span>BOARDING SCHOOL</span>
+                    </div>
+                  </div>
+                  <button type="button" class="tbs-mob-avatar-btn" id="tbs-mob-menu-avatar" aria-label="Buka menu lengkap & profil" title="Menu lengkap & akun">
+                    ${Utils.escapeHtml(Utils.getInitials(State.user.name))}
+                  </button>
+                </div>
+                <div class="tbs-mob-greeting">
+                  <div class="tbs-mob-greeting-hello">Assalamu&#8217;alaikum,</div>
+                  <div class="tbs-mob-greeting-name">${Utils.escapeHtml(State.user.name)} 👋</div>
+                  <div class="tbs-mob-greeting-sub">E-Raport Diniyyah &amp; Boarding</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tbs-mob-period-card">
+              <button type="button" class="tbs-mob-period-btn" id="tbs-mob-period-switch" title="Pilih semester tampilan ringkasan">
+                <span class="tbs-mob-period-cal">${icon('calendar', 19)}</span>
+                <span class="tbs-mob-period-meta">
+                  <strong>Semester ${Utils.escapeHtml(sem)}</strong>
+                  <span>Tahun Ajaran ${Utils.escapeHtml(State.settings.tahunAjaran)}</span>
+                </span>
+                <span class="tbs-mob-period-chev">${icon('arrowDown', 16)}</span>
+              </button>
+              <span class="tbs-mob-mode-pill ${APP_CONFIG.IS_PREVIEW ? 'is-preview' : 'is-prod'}">
+                ${APP_CONFIG.IS_PREVIEW ? 'Preview' : 'Production'}
+              </span>
+            </div>
+
+            <div class="tbs-stack tbs-dash-body-pad">
+              <div class="tbs-grid-4 tbs-dash-kpi-grid">
+                <div class="tbs-stat-card is-kpi-green" data-dash-go="students">
                   <div>
                     <div class="tbs-stat-label">Total Murid</div>
                     <div class="tbs-stat-value">${totalStu}</div>
@@ -4326,15 +5314,15 @@
                   </div>
                   <div class="tbs-stat-icon">${icon('users', 20)}</div>
                 </div>
-                <div class="tbs-stat-card">
+                <div class="tbs-stat-card is-kpi-blue" data-dash-go="print">
                   <div>
-                    <div class="tbs-stat-label">Raport Final</div>
+                    <div class="tbs-stat-label">Rapor Final</div>
                     <div class="tbs-stat-value">${finalCount}</div>
-                    <div class="tbs-stat-sub">${pctDone}% siap cetak (${Utils.escapeHtml(sem)})</div>
+                    <div class="tbs-stat-sub">${pctDone}% siap cetak</div>
                   </div>
-                  <div class="tbs-stat-icon" style="background:var(--tbs-success-soft);color:var(--tbs-success);">${icon('checkCircle', 20)}</div>
+                  <div class="tbs-stat-icon" style="background:var(--tbs-success-soft);color:var(--tbs-success);">${icon('fileText', 20)}</div>
                 </div>
-                <div class="tbs-stat-card">
+                <div class="tbs-stat-card is-kpi-amber" data-dash-go="grades">
                   <div>
                     <div class="tbs-stat-label">Perlu Dilengkapi</div>
                     <div class="tbs-stat-value">${draftCount + emptyCount}</div>
@@ -4342,7 +5330,7 @@
                   </div>
                   <div class="tbs-stat-icon" style="background:var(--tbs-warning-soft);color:var(--tbs-warning);">${icon('edit', 20)}</div>
                 </div>
-                <div class="tbs-stat-card">
+                <div class="tbs-stat-card is-kpi-rose" data-dash-go="grades">
                   <div>
                     <div class="tbs-stat-label">Rata-rata Nilai</div>
                     <div class="tbs-stat-value">${avgDisplay}</div>
@@ -4352,7 +5340,36 @@
                 </div>
               </div>
 
-              <section class="tbs-panel">
+              <section class="tbs-dash-mobile-list" aria-label="Status Rapor Murid">
+                <div class="tbs-mob-list-head">
+                  <div class="tbs-mob-list-title-wrap">
+                    <span class="tbs-mob-list-badge-icon">${icon('barChart', 18)}</span>
+                    <div>
+                      <h2>Status Rapor Murid</h2>
+                      <p>Diurutkan dari pembaruan terbaru.</p>
+                    </div>
+                  </div>
+                  <button type="button" class="tbs-mob-see-all" data-dash-go="students">
+                    <span>Lihat Semua</span>${icon('arrowRight', 13)}
+                  </button>
+                </div>
+                <div>
+                  ${recentList.length === 0 ? `<div style="text-align:center;color:var(--tbs-muted);padding:20px 8px;font-size:13px;">Belum ada data murid.</div>` :
+                    recentList.slice(0, 6).map(({ student, stats }) => `
+                      <button type="button" class="tbs-mob-student-row" data-open-grade="${Utils.escapeHtml(student.id)}">
+                        <span class="tbs-mob-stu-avatar">${icon('user', 18)}</span>
+                        <span class="tbs-mob-stu-info">
+                          <strong>${Utils.escapeHtml(student.name)}</strong>
+                          <span>${Utils.escapeHtml(student.className)}</span>
+                        </span>
+                        ${mobileStatusPill(stats)}
+                        <span class="tbs-mob-stu-arrow">${icon('chevronRight', 16)}</span>
+                      </button>
+                    `).join('')}
+                </div>
+              </section>
+
+              <section class="tbs-panel tbs-dash-desktop-panel">
                 <div class="tbs-panel-head">
                   <div>
                     <h2>Status Raport Murid</h2>
@@ -4393,6 +5410,35 @@
               </section>
             </div>
           `;
+
+          const mobHeroImg = document.getElementById('tbs-mob-hero-img');
+          if (mobHeroImg && LOGIN_ART.mobileFallback) {
+            const applyHeroFb = () => {
+              if (mobHeroImg.dataset.fallbackApplied) return;
+              mobHeroImg.dataset.fallbackApplied = '1';
+              mobHeroImg.src = LOGIN_ART.mobileFallback;
+            };
+            mobHeroImg.addEventListener('error', applyHeroFb);
+            if (mobHeroImg.complete && mobHeroImg.naturalWidth === 0) applyHeroFb();
+          }
+
+          const mobAvatarBtn = document.getElementById('tbs-mob-menu-avatar');
+          if (mobAvatarBtn) {
+            mobAvatarBtn.addEventListener('click', () => {
+              State.sidebarOpen = true;
+              this.renderShell();
+            });
+          }
+
+          const mobPeriodBtn = document.getElementById('tbs-mob-period-switch');
+          if (mobPeriodBtn) {
+            mobPeriodBtn.addEventListener('click', () => {
+              const nextSem = State.settings.activeSemester === 'Ganjil' ? 'Genap' : 'Ganjil';
+              State.settings.activeSemester = nextSem;
+              Toast.show(`Menampilkan ringkasan Semester ${nextSem}.`, 'info');
+              this.renderDashboard(container);
+            });
+          }
 
           container.querySelectorAll('[data-dash-go]').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -5560,7 +6606,6 @@
           const canWrite = AuthService.can('subjects.write');
           const canDelete = AuthService.can('subjects.delete');
           const allSorted = State.subjects.slice().sort((a, b) => a.order - b.order);
-          const includedCount = allSorted.filter((s) => s.includeInReport !== false).length;
           const q = State.subjectSearch.trim().toLowerCase();
           const categories = this.getSubjectCategories();
           const sem = State.settings.activeSemester;
@@ -5617,17 +6662,10 @@
                   <div style="padding:12px 20px 0;">
                     <div class="tbs-alert-inline is-info">
                       <span style="display:flex;flex-shrink:0;margin-top:1px;">${icon('info', 15)}</span>
-                      <span>Mode lihat saja. Penambahan, pengubahan, penentuan mapel masuk raport, dan penghapusan data pelajaran hanya dapat dilakukan oleh <strong>Admin / Penanggungjawab</strong>.</span>
+                      <span>Mode lihat saja. Penambahan, pengubahan, dan penghapusan data pelajaran hanya dapat dilakukan oleh <strong>Admin / Penanggungjawab</strong>.</span>
                     </div>
                   </div>
-                ` : `
-                  <div style="padding:12px 20px 0;">
-                    <div class="tbs-alert-inline is-info">
-                      <span style="display:flex;flex-shrink:0;margin-top:1px;">${icon('info', 15)}</span>
-                      <span>Centang kotak pada kolom <strong>Masuk Raport</strong> untuk menampilkan pelajaran di raport &amp; input nilai. Pelajaran yang tidak dicentang tidak akan dimunculkan di raport (saat ini <strong>${includedCount} dari ${allSorted.length}</strong> pelajaran tampil di raport).</span>
-                    </div>
-                  </div>
-                `}
+                ` : ''}
 
                 ${filtered.length === 0 ? `
                   <div class="tbs-empty">
@@ -5641,9 +6679,8 @@
                     <table class="tbs-table">
                       <thead>
                         <tr>
-                          <th style="width:140px;">Masuk Raport</th>
                           <th style="width:62px;">Urut</th>
-                          <th style="width:95px;">Kode</th>
+                          <th style="width:100px;">Kode</th>
                           <th>Nama Pelajaran</th>
                           <th>Kelompok</th>
                           <th>Pengampu</th>
@@ -5656,22 +6693,13 @@
                           const globalIdx = allSorted.findIndex((x) => x.id === sub.id);
                           const scoredCount = countScoredStudents(sub.id);
                           const tplCount = State.templates.filter((t) => t.subjectId === sub.id).length;
-                          const isIncluded = sub.includeInReport !== false;
                           return `
-                            <tr style="${isIncluded ? '' : 'opacity:0.72;background:var(--tbs-surface-alt);'}">
-                              <td>
-                                <label style="display:inline-flex;align-items:center;gap:8px;cursor:${canWrite ? 'pointer' : 'default'};font-size:12.5px;font-weight:600;color:${isIncluded ? 'var(--tbs-primary)' : 'var(--tbs-muted)'};">
-                                  <input type="checkbox" data-sub-include="${Utils.escapeHtml(sub.id)}" ${isIncluded ? 'checked' : ''} ${canWrite ? '' : 'disabled'} style="width:17px;height:17px;accent-color:var(--tbs-primary);cursor:${canWrite ? 'pointer' : 'default'};">
-                                  <span>${isIncluded ? 'Masuk' : 'Tidak'}</span>
-                                </label>
-                              </td>
+                            <tr>
                               <td><strong>#${globalIdx + 1}</strong></td>
                               <td style="color:var(--tbs-muted);white-space:nowrap;">${Utils.escapeHtml(sub.code || '-')}</td>
                               <td>
                                 <strong>${Utils.escapeHtml(sub.name)}</strong>
-                                <div style="font-size:11.5px;color:var(--tbs-muted);">
-                                  ${tplCount} template deskripsi • ${isIncluded ? '<span style="color:var(--tbs-success);font-weight:600;">Tampil di raport</span>' : '<span style="color:var(--tbs-warning);font-weight:600;">Tidak dimunculkan di raport</span>'}
-                                </div>
+                                <div style="font-size:11.5px;color:var(--tbs-muted);">${tplCount} template deskripsi</div>
                               </td>
                               <td><span class="tbs-badge tbs-badge-neutral">${Utils.escapeHtml(sub.category || 'Diniyyah')}</span></td>
                               <td>${Utils.escapeHtml(sub.teacher || '-')}</td>
@@ -5696,7 +6724,7 @@
                     </table>
                   </div>
                   <div class="tbs-panel-foot">
-                    <span style="font-size:12.5px;color:var(--tbs-muted);">Menampilkan ${filtered.length} dari ${allSorted.length} mata pelajaran (${includedCount} masuk raport) • Hanya yang dicentang akan muncul di raport</span>
+                    <span style="font-size:12.5px;color:var(--tbs-muted);">Menampilkan ${filtered.length} dari ${allSorted.length} mata pelajaran • Pilih pelajaran yang masuk ke raport di menu <strong>Input Nilai &amp; Catatan</strong></span>
                     ${isFiltered ? `<button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" id="tbs-subj-reset-filter">Reset Filter</button>` : ''}
                   </div>
                 `}
@@ -6100,17 +7128,22 @@
           State.subjects.forEach((subj) => {
             const old = existing && existing.scores ? existing.scores[subj.id] : null;
             scores[subj.id] = {
+              includeInReport: old ? (old.includeInReport !== false) : true,
               score: old && old.score !== undefined && old.score !== null ? old.score : '',
               predikat: old && old.predikat ? old.predikat : '',
               manualPredikat: Boolean(old && old.manualPredikat),
               description: old && old.description ? old.description : ''
             };
           });
+          const defaultCoachIds = Utils.getCoachList(State.settings)
+            .filter((c) => c.checked !== false)
+            .map((c) => c.id);
           State.gradeDraft = {
             studentId: State.gradeStudentId,
             semester: State.gradeSemester,
             status: existing ? existing.status : 'draft',
             note: existing ? (existing.note || '') : '',
+            coachIds: existing && Array.isArray(existing.coachIds) ? existing.coachIds.slice() : defaultCoachIds,
             scores
           };
           State.gradeDirty = false;
@@ -6134,8 +7167,8 @@
           const currentIdx = State.students.findIndex((s) => s.id === State.gradeStudentId);
           const currentStu = State.students[currentIdx];
           const scale = State.settings.gradeScale;
-          const sortedSubjects = Utils.getReportSubjects(State.subjects);
-          const hiddenSubjectCount = Math.max(0, State.subjects.length - sortedSubjects.length);
+          const sortedSubjects = State.subjects.slice().sort((a, b) => a.order - b.order);
+          const includedCount = sortedSubjects.filter((s) => !draft.scores[s.id] || draft.scores[s.id].includeInReport !== false).length;
 
           container.innerHTML = `
             <div class="tbs-stack">
@@ -6164,8 +7197,8 @@
                     </div>
                   </div>
                   <div style="margin-top:12px;font-size:12px;color:var(--tbs-muted);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-                    <span>KKM: <strong>${Utils.escapeHtml(State.settings.kkm)}</strong> &nbsp;|&nbsp; Predikat otomatis: A &ge; ${scale.A}, B &ge; ${scale.B}, C &ge; ${scale.C}, D &lt; ${scale.C}${hiddenSubjectCount > 0 ? ` &nbsp;|&nbsp; ${hiddenSubjectCount} mapel non-raport disembunyikan` : ''}</span>
-                    <span id="tbs-gr-status-pill">${this.getStatusBadge(Utils.getReportStats(draft, State.subjects).status, Utils.getReportStats(draft, State.subjects).filled, sortedSubjects.length)}</span>
+                    <span>KKM: <strong>${Utils.escapeHtml(State.settings.kkm)}</strong> &nbsp;|&nbsp; Predikat otomatis: A &ge; ${scale.A}, B &ge; ${scale.B}, C &ge; ${scale.C}, D &lt; ${scale.C} &nbsp;|&nbsp; <strong id="tbs-gr-included-count">${includedCount}</strong> dari ${sortedSubjects.length} pelajaran masuk raport</span>
+                    <span id="tbs-gr-status-pill">${this.getStatusBadge(Utils.getReportStats(draft, State.subjects).status, Utils.getReportStats(draft, State.subjects).filled, includedCount)}</span>
                   </div>
                 </div>
               </section>
@@ -6174,23 +7207,30 @@
                 <div class="tbs-panel-head">
                   <div>
                     <h2>Kompetensi Pengetahuan &amp; Keterampilan — ${Utils.escapeHtml(currentStu.name)}</h2>
-                    <p>Kelas ${Utils.escapeHtml(currentStu.className)} • Semester ${Utils.escapeHtml(State.gradeSemester)} • ${sortedSubjects.length} Mata Pelajaran</p>
+                    <p>Kelas ${Utils.escapeHtml(currentStu.className)} • Semester ${Utils.escapeHtml(State.gradeSemester)} • Centang <strong>Masuk Raport</strong> pada pelajaran yang ingin dimunculkan</p>
                   </div>
+                  ${sortedSubjects.length > 0 ? `
+                    <div class="tbs-row-wrap">
+                      <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" id="tbs-gr-check-all">Centang Semua</button>
+                      <button type="button" class="tbs-btn tbs-btn-ghost tbs-btn-sm" id="tbs-gr-uncheck-all">Lepas Semua</button>
+                    </div>
+                  ` : ''}
                 </div>
 
                 <div class="tbs-grade-list">
                   ${sortedSubjects.length === 0 ? `
                     <div class="tbs-empty" style="background:var(--tbs-surface);border:1px solid var(--tbs-border);border-radius:var(--tbs-radius-md);">
                       <div class="tbs-empty-icon">${icon('bookOpen', 22)}</div>
-                      <h3>Belum ada pelajaran yang masuk raport</h3>
-                      <p>Centang minimal satu pelajaran di menu <strong>Data Pelajaran</strong> agar muncul di form input nilai dan cetakan raport.</p>
+                      <h3>Belum ada data pelajaran</h3>
+                      <p>Tambahkan mata pelajaran terlebih dahulu di menu <strong>Data Pelajaran</strong>.</p>
                     </div>
                   ` : sortedSubjects.map((subj, idx) => {
-                    const entry = draft.scores[subj.id] || { score: '', predikat: '', manualPredikat: false, description: '' };
+                    const entry = draft.scores[subj.id] || { includeInReport: true, score: '', predikat: '', manualPredikat: false, description: '' };
+                    const isIncluded = entry.includeInReport !== false;
                     const hasScore = entry.score !== '' && entry.score !== null && entry.score !== undefined && !Number.isNaN(Number(entry.score));
                     const predText = entry.predikat || '-';
                     return `
-                      <div class="tbs-grade-card ${hasScore ? 'is-filled' : ''}" data-subj-row="${Utils.escapeHtml(subj.id)}">
+                      <div class="tbs-grade-card ${isIncluded ? (hasScore ? 'is-filled' : '') : 'is-excluded'}" data-subj-row="${Utils.escapeHtml(subj.id)}">
                         <div class="tbs-grade-card-head">
                           <div class="tbs-grade-card-title">
                             <div class="tbs-grade-no">${idx + 1}</div>
@@ -6200,8 +7240,12 @@
                             </div>
                           </div>
                           <div class="tbs-grade-card-meta">
-                            <span class="tbs-badge ${hasScore ? 'tbs-badge-success' : 'tbs-badge-neutral'}" data-card-status="${Utils.escapeHtml(subj.id)}">
-                              ${hasScore ? 'Terisi' : 'Belum diisi'}
+                            <label class="tbs-grade-include-toggle ${isIncluded ? 'is-on' : ''}" data-include-wrap="${Utils.escapeHtml(subj.id)}" title="Centang agar pelajaran ini muncul di raport">
+                              <input type="checkbox" data-gr-include="${Utils.escapeHtml(subj.id)}" ${isIncluded ? 'checked' : ''}>
+                              <span>Masuk Raport</span>
+                            </label>
+                            <span class="tbs-badge ${!isIncluded ? 'tbs-badge-neutral' : hasScore ? 'tbs-badge-success' : 'tbs-badge-neutral'}" data-card-status="${Utils.escapeHtml(subj.id)}">
+                              ${!isIncluded ? 'Tidak di raport' : hasScore ? 'Terisi' : 'Belum diisi'}
                             </span>
                             <span class="tbs-badge tbs-badge-neutral" data-card-pred="${Utils.escapeHtml(subj.id)}">
                               Predikat: ${Utils.escapeHtml(predText)}
@@ -6213,17 +7257,17 @@
                           <div class="tbs-grade-score-box">
                             <div class="tbs-grade-mini-field">
                               <label for="score-${Utils.escapeHtml(subj.id)}">Nilai (0–100)</label>
-                              <input type="number" min="0" max="100" step="1" class="tbs-input tbs-grade-score-input" id="score-${Utils.escapeHtml(subj.id)}" data-score-input="${Utils.escapeHtml(subj.id)}" value="${Utils.escapeHtml(entry.score)}" placeholder="0–100">
+                              <input type="number" min="0" max="100" step="1" class="tbs-input tbs-grade-score-input" id="score-${Utils.escapeHtml(subj.id)}" data-score-input="${Utils.escapeHtml(subj.id)}" value="${Utils.escapeHtml(entry.score)}" placeholder="0–100" ${isIncluded ? '' : 'disabled'}>
                               <div class="tbs-field-error tbs-hidden" data-score-err="${Utils.escapeHtml(subj.id)}">Rentang 0–100</div>
                             </div>
                             <div class="tbs-grade-mini-field">
                               <label for="pred-${Utils.escapeHtml(subj.id)}">Predikat</label>
-                              <select class="tbs-select tbs-grade-pred-select" id="pred-${Utils.escapeHtml(subj.id)}" data-pred-input="${Utils.escapeHtml(subj.id)}" ${entry.manualPredikat ? '' : 'disabled'}>
+                              <select class="tbs-select tbs-grade-pred-select" id="pred-${Utils.escapeHtml(subj.id)}" data-pred-input="${Utils.escapeHtml(subj.id)}" ${(isIncluded && entry.manualPredikat) ? '' : 'disabled'}>
                                 <option value="">-</option>
                                 ${['A', 'B', 'C', 'D'].map((p) => `<option value="${p}" ${entry.predikat === p ? 'selected' : ''}>${p}</option>`).join('')}
                               </select>
                               <label class="tbs-predikat-toggle">
-                                <input type="checkbox" data-pred-manual="${Utils.escapeHtml(subj.id)}" ${entry.manualPredikat ? 'checked' : ''}>
+                                <input type="checkbox" data-pred-manual="${Utils.escapeHtml(subj.id)}" ${entry.manualPredikat ? 'checked' : ''} ${isIncluded ? '' : 'disabled'}>
                                 <span>Ubah manual</span>
                               </label>
                             </div>
@@ -6232,11 +7276,11 @@
                           <div>
                             <div class="tbs-grade-desc-head">
                               <label for="desc-${Utils.escapeHtml(subj.id)}">Deskripsi Capaian Kompetensi</label>
-                              <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" style="min-height:28px;padding:3px 10px;font-size:12px;" data-pick-tpl="${Utils.escapeHtml(subj.id)}">
+                              <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" style="min-height:28px;padding:3px 10px;font-size:12px;" data-pick-tpl="${Utils.escapeHtml(subj.id)}" ${isIncluded ? '' : 'disabled'}>
                                 ${icon('fileText', 13)}<span>Sisip Template</span>
                               </button>
                             </div>
-                            <textarea class="tbs-textarea" id="desc-${Utils.escapeHtml(subj.id)}" data-desc-input="${Utils.escapeHtml(subj.id)}" rows="3" placeholder="Contoh: Alhamdulillah, ananda mampu memahami...">${Utils.escapeHtml(entry.description)}</textarea>
+                            <textarea class="tbs-textarea" id="desc-${Utils.escapeHtml(subj.id)}" data-desc-input="${Utils.escapeHtml(subj.id)}" rows="3" placeholder="Contoh: Alhamdulillah, ananda mampu memahami..." ${isIncluded ? '' : 'disabled'}>${Utils.escapeHtml(entry.description)}</textarea>
                             <div class="tbs-grade-desc-tools">
                               <span style="font-size:11px;color:var(--tbs-subtle);" data-char-count="${Utils.escapeHtml(subj.id)}">${(entry.description || '').length} karakter</span>
                             </div>
@@ -6260,6 +7304,37 @@
                   <textarea id="tbs-gr-note" class="tbs-textarea" rows="4" placeholder="Alhamdulillah ananda mampu mengikuti kegiatan dan pembelajaran boarding dengan baik...">${Utils.escapeHtml(draft.note)}</textarea>
                   <div class="tbs-grade-desc-tools">
                     <span style="font-size:11px;color:var(--tbs-subtle);" id="tbs-note-char-count">${(draft.note || '').length} karakter</span>
+                  </div>
+
+                  <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--tbs-border);">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                      <div>
+                        <strong style="font-size:13px;color:var(--tbs-text);display:block;">Pilihan Boarding Coach (Tampil di Raport)</strong>
+                        <span style="font-size:12px;color:var(--tbs-muted);">Ceklis nama Boarding Coach yang akan dimunculkan pada bagian tanda tangan raport murid ini.</span>
+                      </div>
+                      ${AuthService.can('settings') ? `<button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" id="tbs-gr-manage-coaches">${icon('settings', 13)} Kelola Daftar Coach</button>` : ''}
+                    </div>
+                    <div id="tbs-gr-coach-list" style="display:flex;flex-wrap:wrap;gap:8px;">
+                      ${(() => {
+                        const allCoaches = Utils.getCoachList(State.settings);
+                        const selectedSet = new Set(Array.isArray(draft.coachIds) ? draft.coachIds : []);
+                        if (allCoaches.length === 0) {
+                          return `<span style="font-size:12.5px;color:var(--tbs-muted);">Belum ada pilihan Boarding Coach. Tambahkan di menu Mapel &amp; Pengaturan &rarr; Kop &amp; Penandatangan.</span>`;
+                        }
+                        return allCoaches.map((c) => {
+                          const isChk = selectedSet.has(c.id);
+                          return `
+                            <label class="tbs-grade-include-toggle ${isChk ? 'is-on' : ''}" data-gr-coach-wrap="${Utils.escapeHtml(c.id)}" style="padding:7px 12px;border-radius:var(--tbs-radius-sm);">
+                              <input type="checkbox" data-gr-coach="${Utils.escapeHtml(c.id)}" ${isChk ? 'checked' : ''}>
+                              <span>
+                                <strong>${Utils.escapeHtml(c.name || '-')}</strong>
+                                ${c.niy ? `<span style="font-weight:400;font-size:11.5px;color:var(--tbs-muted);"> (${Utils.escapeHtml(c.niy)})</span>` : ''}
+                              </span>
+                            </label>
+                          `;
+                        }).join('');
+                      })()}
+                    </div>
                   </div>
                 </div>
               </section>
@@ -6347,18 +7422,39 @@
             const card = container.querySelector(`[data-subj-row="${sid}"]`);
             const stBadge = container.querySelector(`[data-card-status="${sid}"]`);
             const prBadge = container.querySelector(`[data-card-pred="${sid}"]`);
-            const entry = draft.scores[sid] || { score: '', predikat: '' };
-            const hasVal = isValid && entry.score !== '' && entry.score !== null && entry.score !== undefined && !Number.isNaN(Number(entry.score));
+            const wrap = container.querySelector(`[data-include-wrap="${sid}"]`);
+            const entry = draft.scores[sid] || { includeInReport: true, score: '', predikat: '' };
+            const isIncluded = entry.includeInReport !== false;
+            const hasVal = isIncluded && isValid && entry.score !== '' && entry.score !== null && entry.score !== undefined && !Number.isNaN(Number(entry.score));
             if (card) {
+              card.classList.toggle('is-excluded', !isIncluded);
               card.classList.toggle('is-filled', hasVal);
-              card.classList.toggle('is-invalid', !isValid);
+              card.classList.toggle('is-invalid', isIncluded && !isValid);
+            }
+            if (wrap) {
+              wrap.classList.toggle('is-on', isIncluded);
             }
             if (stBadge) {
-              stBadge.className = `tbs-badge ${!isValid ? 'tbs-badge-danger' : hasVal ? 'tbs-badge-success' : 'tbs-badge-neutral'}`;
-              stBadge.textContent = !isValid ? 'Nilai tidak valid' : hasVal ? 'Terisi' : 'Belum diisi';
+              stBadge.className = `tbs-badge ${!isIncluded ? 'tbs-badge-neutral' : !isValid ? 'tbs-badge-danger' : hasVal ? 'tbs-badge-success' : 'tbs-badge-neutral'}`;
+              stBadge.textContent = !isIncluded ? 'Tidak di raport' : !isValid ? 'Nilai tidak valid' : hasVal ? 'Terisi' : 'Belum diisi';
             }
             if (prBadge) {
               prBadge.textContent = `Predikat: ${entry.predikat || '-'}`;
+            }
+            const scoreEl = container.querySelector(`[data-score-input="${sid}"]`);
+            const predEl = container.querySelector(`[data-pred-input="${sid}"]`);
+            const manEl = container.querySelector(`[data-pred-manual="${sid}"]`);
+            const descEl = container.querySelector(`[data-desc-input="${sid}"]`);
+            const tplBtn = container.querySelector(`[data-pick-tpl="${sid}"]`);
+            if (scoreEl) scoreEl.disabled = !isIncluded;
+            if (manEl) manEl.disabled = !isIncluded;
+            if (predEl) predEl.disabled = !(isIncluded && entry.manualPredikat);
+            if (descEl) descEl.disabled = !isIncluded;
+            if (tplBtn) tplBtn.disabled = !isIncluded;
+
+            const cntEl = document.getElementById('tbs-gr-included-count');
+            if (cntEl) {
+              cntEl.textContent = String(sortedSubjects.filter((s) => !draft.scores[s.id] || draft.scores[s.id].includeInReport !== false).length);
             }
             const pill = document.getElementById('tbs-gr-status-pill');
             if (pill) {
@@ -6366,6 +7462,44 @@
               pill.innerHTML = this.getStatusBadge(st.status, st.filled, st.total);
             }
           };
+
+          container.querySelectorAll('[data-gr-include]').forEach((chk) => {
+            chk.addEventListener('change', () => {
+              const sid = chk.getAttribute('data-gr-include');
+              draft.scores[sid].includeInReport = chk.checked;
+              const scoreEl = container.querySelector(`[data-score-input="${sid}"]`);
+              const val = scoreEl ? scoreEl.value : '';
+              const isValid = val === '' || (Number(val) >= 0 && Number(val) <= 100);
+              syncCardBadges(sid, isValid);
+              markDirty();
+            });
+          });
+
+          const checkAllBtn = document.getElementById('tbs-gr-check-all');
+          if (checkAllBtn) {
+            checkAllBtn.addEventListener('click', () => {
+              sortedSubjects.forEach((subj) => {
+                draft.scores[subj.id].includeInReport = true;
+                const chk = container.querySelector(`[data-gr-include="${subj.id}"]`);
+                if (chk) chk.checked = true;
+                syncCardBadges(subj.id, true);
+              });
+              markDirty();
+            });
+          }
+
+          const uncheckAllBtn = document.getElementById('tbs-gr-uncheck-all');
+          if (uncheckAllBtn) {
+            uncheckAllBtn.addEventListener('click', () => {
+              sortedSubjects.forEach((subj) => {
+                draft.scores[subj.id].includeInReport = false;
+                const chk = container.querySelector(`[data-gr-include="${subj.id}"]`);
+                if (chk) chk.checked = false;
+                syncCardBadges(subj.id, true);
+              });
+              markDirty();
+            });
+          }
 
           container.querySelectorAll('[data-score-input]').forEach((inp) => {
             inp.addEventListener('input', () => {
@@ -6429,6 +7563,29 @@
             markDirty();
           });
 
+          container.querySelectorAll('[data-gr-coach]').forEach((chk) => {
+            chk.addEventListener('change', () => {
+              const cid = chk.getAttribute('data-gr-coach');
+              const set = new Set(Array.isArray(draft.coachIds) ? draft.coachIds : []);
+              if (chk.checked) set.add(cid);
+              else set.delete(cid);
+              draft.coachIds = Array.from(set);
+              const wrap = container.querySelector(`[data-gr-coach-wrap="${cid}"]`);
+              if (wrap) wrap.classList.toggle('is-on', chk.checked);
+              markDirty();
+            });
+          });
+
+          const manageCoachesBtn = document.getElementById('tbs-gr-manage-coaches');
+          if (manageCoachesBtn) {
+            manageCoachesBtn.addEventListener('click', () => {
+              guardUnsaved(() => {
+                State.settingsTab = 'kop';
+                App.navigate('settings');
+              });
+            });
+          }
+
           container.querySelectorAll('[data-pick-tpl]').forEach((btn) => {
             btn.addEventListener('click', () => {
               const sid = btn.getAttribute('data-pick-tpl');
@@ -6454,8 +7611,10 @@
           });
 
           const performSave = async (status) => {
-            for (const subj of Utils.getReportSubjects(State.subjects)) {
-              const v = draft.scores[subj.id] ? draft.scores[subj.id].score : '';
+            for (const subj of State.subjects) {
+              const entry = draft.scores[subj.id];
+              if (!entry || entry.includeInReport === false) continue;
+              const v = entry.score;
               if (v !== '' && (Number(v) < 0 || Number(v) > 100 || Number.isNaN(Number(v)))) {
                 Toast.show(`Nilai ${subj.name} harus berada di rentang 0–100.`, 'error');
                 return;
@@ -6821,6 +7980,60 @@
 
         renderSettingsKop(pane) {
           const s = State.settings;
+          let draftCoaches = Utils.getCoachList(s);
+          if (draftCoaches.length === 0) {
+            draftCoaches = [{ id: Utils.uid('coach'), name: '', niy: '', checked: true }];
+          }
+
+          const renderCoachRows = () => {
+            const listEl = document.getElementById('tbs-kop-coach-list');
+            if (!listEl) return;
+            if (draftCoaches.length === 0) {
+              listEl.innerHTML = `<div style="font-size:12.5px;color:var(--tbs-muted);padding:10px;border:1px dashed var(--tbs-border-strong);border-radius:var(--tbs-radius-sm);">Belum ada pilihan Boarding Coach. Klik "Tambah Pilihan" untuk menambahkan.</div>`;
+              return;
+            }
+            listEl.innerHTML = draftCoaches.map((c, idx) => `
+              <div data-coach-idx="${idx}" style="border:1px solid ${c.checked ? 'var(--tbs-primary-border)' : 'var(--tbs-border)'};background:${c.checked ? 'var(--tbs-primary-soft)' : 'var(--tbs-surface-alt)'};border-radius:var(--tbs-radius-sm);padding:10px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+                  <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:${c.checked ? 'var(--tbs-primary)' : 'var(--tbs-muted)'};cursor:pointer;margin:0;">
+                    <input type="checkbox" data-coach-chk="${idx}" ${c.checked ? 'checked' : ''} style="width:15px;height:15px;accent-color:var(--tbs-primary);">
+                    <span>Muncul di Raport (#${idx + 1})</span>
+                  </label>
+                  <button type="button" class="tbs-btn tbs-btn-ghost tbs-btn-icon" style="width:28px;height:28px;min-height:28px;color:var(--tbs-danger);" data-coach-del="${idx}" title="Hapus pilihan">${icon('trash', 14)}</button>
+                </div>
+                <input class="tbs-input" data-coach-name="${idx}" value="${Utils.escapeHtml(c.name)}" placeholder="Nama Boarding Coach" style="margin-bottom:6px;background:#FFFFFF;">
+                <input class="tbs-input" data-coach-niy="${idx}" value="${Utils.escapeHtml(c.niy)}" placeholder="NIY (opsional)" style="background:#FFFFFF;">
+              </div>
+            `).join('');
+
+            listEl.querySelectorAll('[data-coach-chk]').forEach((chk) => {
+              chk.addEventListener('change', () => {
+                const i = Number(chk.getAttribute('data-coach-chk'));
+                draftCoaches[i].checked = chk.checked;
+                renderCoachRows();
+              });
+            });
+            listEl.querySelectorAll('[data-coach-name]').forEach((inp) => {
+              inp.addEventListener('input', () => {
+                const i = Number(inp.getAttribute('data-coach-name'));
+                draftCoaches[i].name = inp.value;
+              });
+            });
+            listEl.querySelectorAll('[data-coach-niy]').forEach((inp) => {
+              inp.addEventListener('input', () => {
+                const i = Number(inp.getAttribute('data-coach-niy'));
+                draftCoaches[i].niy = inp.value;
+              });
+            });
+            listEl.querySelectorAll('[data-coach-del]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const i = Number(btn.getAttribute('data-coach-del'));
+                draftCoaches.splice(i, 1);
+                renderCoachRows();
+              });
+            });
+          };
+
           pane.innerHTML = `
             <form id="tbs-kop-form" class="tbs-stack" novalidate>
               <div class="tbs-grid-2">
@@ -6871,10 +8084,12 @@
                   <div class="tbs-field">
                     <label for="st-clab">Label Kanan</label>
                     <input id="st-clab" class="tbs-input" value="${Utils.escapeHtml(s.coachLabel)}">
-                    <label for="st-cname" style="margin-top:8px;">Nama Boarding Coach</label>
-                    <input id="st-cname" class="tbs-input" value="${Utils.escapeHtml(s.coachName)}">
-                    <label for="st-cniy" style="margin-top:8px;">NIY Kanan</label>
-                    <input id="st-cniy" class="tbs-input" value="${Utils.escapeHtml(s.coachNiy)}">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;margin-bottom:6px;">
+                      <label style="margin:0;">Pilihan Boarding Coach</label>
+                      <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" id="tbs-kop-add-coach" style="min-height:28px;padding:3px 9px;font-size:12px;">${icon('plus', 13)} Tambah</button>
+                    </div>
+                    <div id="tbs-kop-coach-list" class="tbs-stack" style="gap:8px;"></div>
+                    <span class="tbs-field-hint" style="margin-top:6px;display:block;">Ceklis pilihan yang dimunculkan di raport (bisa juga dipilih per murid di menu <strong>Input Nilai &amp; Catatan</strong>).</span>
                   </div>
                 </div>
               </div>
@@ -6885,8 +8100,23 @@
             </form>
           `;
 
+          renderCoachRows();
+          document.getElementById('tbs-kop-add-coach').addEventListener('click', () => {
+            draftCoaches.push({ id: Utils.uid('coach'), name: '', niy: '', checked: false });
+            renderCoachRows();
+          });
+
           document.getElementById('tbs-kop-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const cleanedCoaches = draftCoaches
+              .map((c, idx) => ({
+                id: String(c.id || `coach_${idx + 1}`),
+                name: String(c.name || '').trim(),
+                niy: String(c.niy || '').trim(),
+                checked: Boolean(c.checked)
+              }))
+              .filter((c) => c.name || c.niy);
+            const firstChecked = cleanedCoaches.find((c) => c.checked);
             const patch = {
               titleLine1: document.getElementById('st-t1').value.trim(),
               titleLine2: document.getElementById('st-t2').value.trim(),
@@ -6899,10 +8129,12 @@
               headName: document.getElementById('st-hname').value.trim(),
               headNiy: document.getElementById('st-hniy').value.trim(),
               coachLabel: document.getElementById('st-clab').value.trim(),
-              coachName: document.getElementById('st-cname').value.trim(),
-              coachNiy: document.getElementById('st-cniy').value.trim()
+              coachName: firstChecked ? firstChecked.name : '',
+              coachNiy: firstChecked ? firstChecked.niy : '',
+              coachList: cleanedCoaches
             };
             await App.saveSettingsPatch(patch);
+            State.gradeDraft = null;
           });
         },
 
@@ -6924,7 +8156,6 @@
                 <table class="tbs-table">
                   <thead>
                     <tr>
-                      <th style="width:125px;">Masuk Raport</th>
                       <th style="width:60px;">Urut</th>
                       <th style="width:95px;">Kode</th>
                       <th>Nama Mata Pelajaran</th>
@@ -6934,16 +8165,8 @@
                     </tr>
                   </thead>
                   <tbody>
-                    ${list.map((sub, idx) => {
-                      const isIncluded = sub.includeInReport !== false;
-                      return `
-                      <tr style="${isIncluded ? '' : 'opacity:0.72;background:var(--tbs-surface-alt);'}">
-                        <td>
-                          <label style="display:inline-flex;align-items:center;gap:8px;cursor:${canWrite ? 'pointer' : 'default'};font-size:12.5px;font-weight:600;color:${isIncluded ? 'var(--tbs-primary)' : 'var(--tbs-muted)'};">
-                            <input type="checkbox" data-sub-include="${Utils.escapeHtml(sub.id)}" ${isIncluded ? 'checked' : ''} ${canWrite ? '' : 'disabled'} style="width:16px;height:16px;accent-color:var(--tbs-primary);">
-                            <span>${isIncluded ? 'Masuk' : 'Tidak'}</span>
-                          </label>
-                        </td>
+                    ${list.map((sub, idx) => `
+                      <tr>
                         <td><strong>${idx + 1}</strong></td>
                         <td style="color:var(--tbs-muted);white-space:nowrap;">${Utils.escapeHtml(sub.code || '-')}</td>
                         <td><strong>${Utils.escapeHtml(sub.name)}</strong></td>
@@ -6957,8 +8180,8 @@
                             ${canDelete ? `<button type="button" class="tbs-btn tbs-btn-ghost tbs-btn-icon" style="color:var(--tbs-danger);" data-sub-del="${Utils.escapeHtml(sub.id)}" title="Hapus">${icon('trash', 15)}</button>` : ''}
                           </div>
                         </td>
-                      </tr>`;
-                    }).join('')}
+                      </tr>
+                    `).join('')}
                   </tbody>
                 </table>
               </div>
@@ -6978,7 +8201,6 @@
           const isEdit = Boolean(subject);
           const categories = this.getSubjectCategories();
           const defaultCat = isEdit && subject.category ? subject.category : 'Diniyyah';
-          const defaultInclude = isEdit ? (subject.includeInReport !== false) : true;
           Modal.open({
             title: isEdit ? 'Ubah Data Pelajaran' : 'Tambah Data Pelajaran',
             bodyHtml: `
@@ -7003,11 +8225,7 @@
                   <label for="tbs-sub-teacher">Guru Pengampu (opsional)</label>
                   <input id="tbs-sub-teacher" class="tbs-input" value="${Utils.escapeHtml(isEdit ? (subject.teacher || '') : '')}" placeholder="Contoh: Ust. Abdullah">
                 </div>
-                <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;cursor:pointer;padding:10px 12px;border:1px solid var(--tbs-border);border-radius:var(--tbs-radius-sm);background:var(--tbs-surface-alt);">
-                  <input type="checkbox" id="tbs-sub-include" ${defaultInclude ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--tbs-primary);">
-                  <span>Masukkan pelajaran ini ke dalam raport (tampil saat input nilai &amp; cetak raport)</span>
-                </label>
-                <div id="tbs-sub-form-err" class="tbs-field-error tbs-hidden" style="margin-top:8px;"></div>
+                <div id="tbs-sub-form-err" class="tbs-field-error tbs-hidden"></div>
               </form>`,
             footerHtml: `
               <button type="button" class="tbs-btn tbs-btn-secondary" id="tbs-sub-cancel">Batal</button>
@@ -7023,7 +8241,6 @@
                 const code = document.getElementById('tbs-sub-code').value.trim();
                 const category = document.getElementById('tbs-sub-category').value;
                 const teacher = document.getElementById('tbs-sub-teacher').value.trim();
-                const includeInReport = document.getElementById('tbs-sub-include').checked;
                 if (!name) {
                   errEl.textContent = 'Nama mata pelajaran wajib diisi.';
                   errEl.classList.remove('tbs-hidden');
@@ -7034,7 +8251,7 @@
                 try {
                   Loader.show('Menyimpan...');
                   const res = await API.request('saveSubject', {
-                    subject: { id: isEdit ? subject.id : undefined, code, name, category, teacher, includeInReport }
+                    subject: { id: isEdit ? subject.id : undefined, code, name, category, teacher }
                   });
                   if (!res.success) {
                     errEl.textContent = res.message;
@@ -7548,6 +8765,9 @@
             throw new Error(res.message || 'Gagal memuat data aplikasi.');
           }
           State.settings = { ...Utils.deepClone(DEFAULT_SETTINGS), ...(res.data.settings || {}) };
+          if (!Array.isArray(res.data.settings && res.data.settings.coachList)) {
+            State.settings.coachList = Utils.getCoachList(State.settings);
+          }
           if (typeof State.settings.topSpaceCm !== 'number' || Number.isNaN(State.settings.topSpaceCm)) {
             State.settings.topSpaceCm = 3;
           }
