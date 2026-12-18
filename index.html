@@ -7,6 +7,8 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style id="tbs-page-size-style">
     @page {
@@ -97,6 +99,11 @@
     .tbs-app-root textarea {
       font-family: inherit;
       font-size: inherit;
+    }
+
+    .tbs-app-root input,
+    .tbs-app-root select,
+    .tbs-app-root textarea {
       color: inherit;
     }
 
@@ -152,64 +159,52 @@
       min-height: 100vh;
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      padding: clamp(20px, 4.2vh, 46px) clamp(26px, 4.5vw, 84px);
+      justify-content: center;
+      padding: 32px 20px;
       position: relative;
-      overflow: hidden;
-      background-color: #F4F9F6;
-    }
-
-    .tbs-login-bg-img {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: left center;
-      z-index: 0;
-      pointer-events: none;
-      user-select: none;
-      display: block;
+      overflow-x: hidden;
+      background-color: #FFFFFF;
     }
 
     .tbs-login-shell {
       position: relative;
       z-index: 1;
-      width: clamp(460px, 47.5vw, 840px);
-      min-height: min(87vh, 840px);
+      width: 100%;
+      max-width: 440px;
+      min-height: auto;
       display: flex;
       flex-direction: column;
       justify-content: center;
       background: #FFFFFF;
-      border: 1px solid rgba(11, 93, 52, 0.05);
-      border-radius: 28px;
+      border: 1px solid #E5EAE7;
+      border-radius: 22px;
       overflow: hidden;
       box-shadow:
-        0 20px 56px rgba(15, 50, 32, 0.14),
-        0 4px 16px rgba(15, 50, 32, 0.06);
+        0 12px 36px rgba(15, 50, 32, 0.08),
+        0 2px 8px rgba(15, 50, 32, 0.04);
       animation: tbsLoginFadeUp 360ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
 
     .tbs-login-panel {
-      padding: clamp(32px, 4.8vh, 54px) clamp(36px, 4.4vw, 70px);
+      padding: 36px 34px 32px;
     }
 
     .tbs-login-hero {
       text-align: center;
-      margin-bottom: clamp(20px, 3vh, 32px);
+      margin-bottom: 24px;
     }
 
     .tbs-login-emblem {
-      width: clamp(64px, 4.6vw, 80px);
-      height: clamp(64px, 4.6vw, 80px);
-      margin: 0 auto clamp(12px, 1.8vh, 18px);
-      border-radius: 18px;
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
       background: #0B5D34;
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 22px rgba(11, 93, 52, 0.24);
+      box-shadow: 0 10px 22px rgba(11, 93, 52, 0.22);
     }
 
     .tbs-login-emblem svg {
@@ -225,16 +220,16 @@
 
     .tbs-login-brand-main {
       display: block;
-      font-size: clamp(28px, 2.5vw, 40px);
+      font-size: 26px;
       font-weight: 800;
       letter-spacing: 0.015em;
-      line-height: 1.08;
+      line-height: 1.1;
       color: #141C18;
     }
 
     .tbs-login-brand-sub {
       display: block;
-      font-size: clamp(16px, 1.45vw, 22px);
+      font-size: 14.5px;
       font-weight: 700;
       letter-spacing: 0.02em;
       line-height: 1.28;
@@ -244,12 +239,12 @@
 
     .tbs-login-kicker {
       display: inline-block;
-      margin: clamp(14px, 2vh, 20px) auto clamp(12px, 1.6vh, 16px);
-      padding: 9px 30px;
+      margin: 12px auto 10px;
+      padding: 6px 20px;
       border-radius: 999px;
       background: #DAF0E1;
       color: #0E1F15;
-      font-size: clamp(15px, 1.42vw, 22px);
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 0;
       line-height: 1.25;
@@ -257,9 +252,9 @@
 
     .tbs-login-sub {
       margin: 0 auto;
-      max-width: 410px;
+      max-width: 340px;
       color: #4D5B54;
-      font-size: clamp(14.5px, 1.18vw, 18px);
+      font-size: 13.5px;
       line-height: 1.5;
     }
 
@@ -288,17 +283,17 @@
     }
 
     .tbs-login-panel .tbs-field {
-      margin-bottom: clamp(16px, 2.2vh, 22px);
+      margin-bottom: 16px;
     }
 
     .tbs-login-label {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: clamp(14.5px, 1.15vw, 17px);
+      font-size: 13.5px;
       font-weight: 600;
       color: #18221D;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .tbs-login-label svg {
@@ -329,12 +324,12 @@
     }
 
     .tbs-input-icon-wrap .tbs-input {
-      padding-left: 46px;
-      height: clamp(48px, 5.6vh, 58px);
+      padding-left: 44px;
+      height: 46px;
       border-radius: 12px;
       border: 1.5px solid #D3DCE0;
       background: #FFFFFF;
-      font-size: clamp(14.5px, 1.15vw, 17px);
+      font-size: 14.5px;
       color: #18221D;
     }
 
@@ -382,8 +377,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin: 4px 0 clamp(20px, 2.8vh, 28px);
-      font-size: clamp(14px, 1.1vw, 16px);
+      margin: 4px 0 22px;
+      font-size: 13.5px;
     }
 
     .tbs-login-remember {
@@ -410,7 +405,7 @@
       background: transparent;
       padding: 0;
       color: #0B6B3B;
-      font-size: clamp(14px, 1.1vw, 16px);
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
@@ -423,9 +418,9 @@
     }
 
     .tbs-app-root .tbs-login-submit {
-      min-height: clamp(50px, 5.8vh, 62px);
+      min-height: 48px;
       border-radius: 12px;
-      font-size: clamp(16px, 1.3vw, 20px);
+      font-size: 15px;
       font-weight: 700;
       background: #0B5D34;
       color: #FFFFFF;
@@ -770,13 +765,13 @@
     .tbs-content {
       flex: 1;
       width: 100%;
-      max-width: 1240px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: var(--tbs-space-6);
+      padding: var(--tbs-space-6) 28px;
     }
 
     .tbs-content.is-wide {
-      max-width: 1400px;
+      max-width: 1560px;
     }
 
     /* ============================================================
@@ -820,8 +815,13 @@
       color: #FFFFFF;
     }
 
+    .tbs-btn-primary svg {
+      color: #FFFFFF;
+    }
+
     .tbs-btn-primary:hover:not(:disabled) {
       background: var(--tbs-primary-hover);
+      color: #FFFFFF;
     }
 
     .tbs-btn-secondary {
@@ -850,8 +850,13 @@
       color: #FFFFFF;
     }
 
+    .tbs-btn-danger svg {
+      color: #FFFFFF;
+    }
+
     .tbs-btn-danger:hover:not(:disabled) {
       background: #991B1B;
+      color: #FFFFFF;
     }
 
     .tbs-btn-danger-outline {
@@ -866,6 +871,10 @@
 
     .tbs-btn-full {
       width: 100%;
+    }
+
+    .tbs-btn.tbs-menu-toggle {
+      display: none;
     }
 
     .tbs-badge {
@@ -1244,6 +1253,261 @@
       align-items: center;
       gap: 6px;
       justify-content: flex-end;
+    }
+
+    /* Data Murid UI/UX Refinements */
+    .tbs-stu-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tbs-stu-kpi {
+      background: var(--tbs-surface);
+      border: 1px solid var(--tbs-border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--tbs-shadow-xs);
+      transition: border-color var(--tbs-transition), box-shadow var(--tbs-transition), background-color var(--tbs-transition), transform var(--tbs-transition);
+    }
+
+    .tbs-stu-kpi:hover {
+      border-color: var(--tbs-primary-border);
+      box-shadow: var(--tbs-shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .tbs-stu-kpi.is-active {
+      border-color: var(--tbs-primary);
+      background: #F6FAF8;
+      box-shadow: 0 0 0 2px rgba(20, 69, 61, 0.08);
+    }
+
+    .tbs-stu-kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--tbs-muted);
+      margin-bottom: 4px;
+    }
+
+    .tbs-stu-kpi-val {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--tbs-text);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tbs-stu-kpi-sub {
+      font-size: 11.5px;
+      color: var(--tbs-subtle);
+      margin-top: 3px;
+    }
+
+    .tbs-stu-kpi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tbs-stu-panel {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(20, 69, 61, 0.04);
+    }
+
+    .tbs-stu-panel .tbs-panel-head {
+      padding: 16px 20px;
+      background: var(--tbs-surface);
+    }
+
+    .tbs-stu-search {
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
+
+    .tbs-stu-search .tbs-input {
+      height: 40px;
+      border-radius: 8px;
+      background: #FAFBF9;
+    }
+
+    .tbs-stu-search .tbs-input:focus {
+      background: var(--tbs-surface);
+    }
+
+    .tbs-stu-filter-select {
+      width: auto;
+      min-width: 158px;
+      height: 40px;
+      border-radius: 8px;
+      background: #FAFBF9;
+      font-weight: 500;
+    }
+
+    .tbs-stu-add-btn {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(20, 69, 61, 0.18);
+    }
+
+    .tbs-stu-table th {
+      padding: 12px 18px;
+      background: #F8FAF8;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+    }
+
+    .tbs-stu-table td {
+      padding: 13px 18px;
+      border-bottom: 1px solid #EEF1EE;
+    }
+
+    .tbs-stu-table tbody tr {
+      transition: background-color var(--tbs-transition);
+    }
+
+    .tbs-stu-table tbody tr:hover {
+      background: #F6FAF8;
+    }
+
+    .tbs-stu-name-cell {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 210px;
+    }
+
+    .tbs-stu-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--tbs-primary-soft);
+      color: var(--tbs-primary);
+      border: 1px solid var(--tbs-primary-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .tbs-stu-name-main {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--tbs-text);
+      line-height: 1.3;
+    }
+
+    .tbs-stu-name-sub {
+      font-size: 11.5px;
+      color: var(--tbs-muted);
+      margin-top: 1px;
+    }
+
+    .tbs-nis-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #F3F5F4;
+      border: 1px solid #E5E9E6;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--tbs-secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .tbs-class-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #F3F6F4;
+      border: 1px solid #E0E7E3;
+      font-size: 12px;
+      font-weight: 600;
+      color: #2B3A33;
+      white-space: nowrap;
+    }
+
+    .tbs-avg-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tbs-avg-pill.is-pass {
+      background: var(--tbs-success-soft);
+      color: var(--tbs-success);
+    }
+
+    .tbs-avg-pill.is-low {
+      background: var(--tbs-warning-soft);
+      color: var(--tbs-warning);
+    }
+
+    .tbs-stu-grade-btn {
+      min-height: 32px;
+      padding: 0 11px;
+      border-radius: 7px;
+      gap: 5px;
+    }
+
+    .tbs-stu-grade-btn:hover:not(:disabled) {
+      background: var(--tbs-primary-soft);
+      border-color: var(--tbs-primary-border);
+      color: var(--tbs-primary);
+    }
+
+    .tbs-act-icon {
+      border: 1px solid transparent;
+      border-radius: 7px;
+      color: var(--tbs-secondary);
+    }
+
+    .tbs-act-icon:hover:not(:disabled) {
+      background: #F1F5F3;
+      border-color: var(--tbs-border);
+      color: var(--tbs-text);
+    }
+
+    .tbs-act-icon.is-danger {
+      color: var(--tbs-danger);
+    }
+
+    .tbs-act-icon.is-danger:hover:not(:disabled) {
+      background: var(--tbs-danger-soft);
+      border-color: #F2C7C4;
+      color: var(--tbs-danger);
+    }
+
+    .tbs-stu-pg-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--tbs-text);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--tbs-surface);
+      border: 1px solid var(--tbs-border);
+      font-variant-numeric: tabular-nums;
     }
 
     /* ============================================================
@@ -2178,7 +2442,8 @@
        RESPONSIVE DESIGN
        ============================================================ */
     @media (max-width: 1120px) {
-      .tbs-grid-4 {
+      .tbs-grid-4,
+      .tbs-stu-summary-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .tbs-print-layout {
@@ -2196,7 +2461,8 @@
       .tbs-main-area {
         margin-left: 0;
       }
-      .tbs-menu-toggle {
+      .tbs-menu-toggle,
+      .tbs-btn.tbs-menu-toggle {
         display: inline-flex;
       }
       .tbs-topbar {
@@ -2224,9 +2490,6 @@
         justify-content: flex-start;
         padding: 0;
         background: linear-gradient(180deg, #E8F6ED 0%, #E1F3E7 58%, #EBF7EF 100%);
-      }
-      .tbs-login-bg-img {
-        display: none;
       }
       .tbs-login-mobile-banner {
         display: block;
@@ -2888,6 +3151,10 @@
       .tbs-grid-4 {
         grid-template-columns: 1fr;
       }
+      .tbs-stu-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
       .tbs-grid-4.tbs-dash-kpi-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       }
@@ -2999,6 +3266,7 @@
         API_TIMEOUT: 30000,
         STORAGE_KEY: 'tbs_raport_preview_v1',
         SESSION_KEY: 'tbs_raport_session_v1',
+        BOOT_CACHE_KEY: 'tbs_raport_boot_cache_v1',
         INACTIVITY_TIMEOUT_MS: 10 * 60 * 1000
       };
 
@@ -4090,7 +4358,23 @@
          7. API SERVICE LAYER (PREVIEW ISOLATED FROM PRODUCTION)
          ============================================================ */
       const API = {
-        async request(action, payload = {}) {
+        _lastWarmAt: 0,
+
+        warm() {
+          if (APP_CONFIG.IS_PREVIEW || !Utils.isGasUrlConfigured()) return;
+          const now = Date.now();
+          if (now - this._lastWarmAt < 180000) return;
+          this._lastWarmAt = now;
+          try {
+            fetch(`${APP_CONFIG.GAS_URL}?action=health&_=${now}`, {
+              method: 'GET',
+              redirect: 'follow',
+              cache: 'no-store'
+            }).catch(() => {});
+          } catch (_) {}
+        },
+
+        async request(action, payload = {}, opts = {}) {
           if (APP_CONFIG.IS_PREVIEW) {
             return PreviewService.request(action, payload);
           }
@@ -4103,8 +4387,9 @@
           const timeoutId = setTimeout(() => controller.abort(), APP_CONFIG.API_TIMEOUT);
 
           try {
-            const response = await fetch(APP_CONFIG.GAS_URL, {
+            const fetchOpts = {
               method: 'POST',
+              redirect: 'follow',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify({
                 action,
@@ -4112,7 +4397,9 @@
                 payload
               }),
               signal: controller.signal
-            });
+            };
+            if (opts && opts.keepalive) fetchOpts.keepalive = true;
+            const response = await fetch(APP_CONFIG.GAS_URL, fetchOpts);
 
             clearTimeout(timeoutId);
 
@@ -4150,6 +4437,38 @@
       /* ============================================================
          8. AUTH & PERMISSION SERVICE (NO PASSWORDS IN STORAGE)
          ============================================================ */
+      const BootCache = {
+        save(user, data) {
+          if (APP_CONFIG.IS_PREVIEW || !user || !user.username || !data) return;
+          try {
+            localStorage.setItem(APP_CONFIG.BOOT_CACHE_KEY, JSON.stringify({
+              u: String(user.username).toLowerCase(),
+              r: user.role || '',
+              ts: Date.now(),
+              data
+            }));
+          } catch (_) {}
+        },
+        load(user) {
+          if (APP_CONFIG.IS_PREVIEW || !user || !user.username) return null;
+          try {
+            const raw = localStorage.getItem(APP_CONFIG.BOOT_CACHE_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (!parsed || parsed.u !== String(user.username).toLowerCase() || parsed.r !== (user.role || '') || !parsed.data) {
+              return null;
+            }
+            if (Date.now() - Number(parsed.ts || 0) > 12 * 3600 * 1000) return null;
+            return parsed.data;
+          } catch (_) {
+            return null;
+          }
+        },
+        clear() {
+          try { localStorage.removeItem(APP_CONFIG.BOOT_CACHE_KEY); } catch (_) {}
+        }
+      };
+
       const AuthService = {
         _writeRaw(payloadObj) {
           const str = JSON.stringify(payloadObj);
@@ -4229,6 +4548,7 @@
           }
           try { sessionStorage.removeItem(APP_CONFIG.SESSION_KEY); } catch (_) {}
           try { localStorage.removeItem(APP_CONFIG.SESSION_KEY); } catch (_) {}
+          BootCache.clear();
         },
 
         can(permission) {
@@ -4889,6 +5209,7 @@
 
         /* ---------- LOGIN ---------- */
         renderLogin() {
+          API.warm();
           const container = document.getElementById('tbs-login-view');
           const isPreview = APP_CONFIG.IS_PREVIEW;
           const gasReady = Utils.isGasUrlConfigured();
@@ -4915,7 +5236,6 @@
 
           container.innerHTML = `
             <div class="tbs-login-wrap">
-              <img id="tbs-login-bg-img" class="tbs-login-bg-img" src="${LOGIN_ART.desktop}" alt="" draggable="false">
               <div class="tbs-login-mobile-banner" aria-hidden="true">
                 <img id="tbs-login-mobile-img" class="tbs-login-mobile-img" src="${LOGIN_ART.mobile}" alt="" draggable="false">
               </div>
@@ -5014,7 +5334,6 @@
             img.addEventListener('error', applyFallback);
             if (img.complete && img.naturalWidth === 0) applyFallback();
           };
-          wireLoginFallback('tbs-login-bg-img', LOGIN_ART.desktopFallback);
           wireLoginFallback('tbs-login-mobile-img', LOGIN_ART.mobileFallback);
 
           const passInp = document.getElementById('tbs-login-pass');
@@ -5078,7 +5397,11 @@
                 else localStorage.removeItem(rememberKey);
               } catch (_) {}
               AuthService.saveSession(res.data.token, res.data.user, res.data.user.role === ROLES.WALI ? 'portal' : 'dashboard');
-              await App.loadBootstrap();
+              if (res.data.bootstrap) {
+                App.applyBootstrap(res.data.bootstrap);
+              } else {
+                await App.loadBootstrap();
+              }
               ActivityMonitor.start();
               Toast.show(`Selamat datang, ${res.data.user.name}.`, 'success');
               State.route = res.data.user.role === ROLES.WALI ? 'portal' : 'dashboard';
@@ -6855,12 +7178,29 @@
           const classes = this.getClassList();
           const sem = State.settings.activeSemester;
           const q = State.studentSearch.trim().toLowerCase();
+          const kkm = Number(State.settings.kkm) || 75;
+
+          let finalAll = 0;
+          let draftAll = 0;
+          let emptyAll = 0;
+          const statsByStuId = {};
+
+          State.students.forEach((stu) => {
+            const rep = State.reports[Utils.getReportKey(stu.id, sem)];
+            const st = Utils.getReportStats(rep, State.subjects);
+            statsByStuId[stu.id] = st;
+            if (st.status === 'final') finalAll += 1;
+            else if (st.status === 'draft') draftAll += 1;
+            else emptyAll += 1;
+          });
+
+          const totalAll = State.students.length;
+          const pctFinalAll = totalAll > 0 ? Math.round((finalAll / totalAll) * 100) : 0;
 
           const filtered = State.students.filter((stu) => {
             const matchQ = !q || stu.name.toLowerCase().includes(q) || (stu.nis || '').toLowerCase().includes(q) || stu.className.toLowerCase().includes(q);
             const matchCls = State.studentClassFilter === 'ALL' || stu.className === State.studentClassFilter;
-            const rep = State.reports[Utils.getReportKey(stu.id, sem)];
-            const st = Utils.getReportStats(rep, State.subjects);
+            const st = statsByStuId[stu.id];
             const matchSt = State.studentStatusFilter === 'ALL' || st.status === State.studentStatusFilter;
             return matchQ && matchCls && matchSt;
           }).sort((a, b) => a.className.localeCompare(b.className, 'id') || a.name.localeCompare(b.name, 'id'));
@@ -6869,93 +7209,163 @@
           if (State.studentPage > totalPages) State.studentPage = totalPages;
           const start = (State.studentPage - 1) * State.studentPageSize;
           const pageRows = filtered.slice(start, start + State.studentPageSize);
+          const hasFilter = Boolean(q || State.studentClassFilter !== 'ALL' || State.studentStatusFilter !== 'ALL');
 
           container.innerHTML = `
-            <section class="tbs-panel">
-              <div class="tbs-panel-head">
-                <div class="tbs-toolbar" style="width:100%;">
-                  <div class="tbs-toolbar-filters">
-                    <div class="tbs-search-wrap">
-                      ${icon('search', 15)}
-                      <input type="search" id="tbs-stu-search" class="tbs-input" placeholder="Cari nama, NIS, atau kelas..." value="${Utils.escapeHtml(State.studentSearch)}">
-                    </div>
-                    <select id="tbs-stu-class" class="tbs-select" style="width:auto;min-width:155px;" aria-label="Filter kelas">
-                      <option value="ALL">Semua Kelas</option>
-                      ${classes.map((c) => `<option value="${Utils.escapeHtml(c)}" ${State.studentClassFilter === c ? 'selected' : ''}>${Utils.escapeHtml(c)}</option>`).join('')}
-                    </select>
-                    <select id="tbs-stu-status" class="tbs-select" style="width:auto;min-width:150px;" aria-label="Filter status raport">
-                      <option value="ALL" ${State.studentStatusFilter === 'ALL' ? 'selected' : ''}>Semua Status</option>
-                      <option value="final" ${State.studentStatusFilter === 'final' ? 'selected' : ''}>Final</option>
-                      <option value="draft" ${State.studentStatusFilter === 'draft' ? 'selected' : ''}>Draf</option>
-                      <option value="empty" ${State.studentStatusFilter === 'empty' ? 'selected' : ''}>Belum Diisi</option>
-                    </select>
+            <div class="tbs-stack">
+              <div class="tbs-stu-summary-grid">
+                <button type="button" class="tbs-stu-kpi ${State.studentStatusFilter === 'ALL' ? 'is-active' : ''}" data-stu-kpi-status="ALL">
+                  <div>
+                    <div class="tbs-stu-kpi-label">Total Murid</div>
+                    <div class="tbs-stu-kpi-val">${totalAll}</div>
+                    <div class="tbs-stu-kpi-sub">${classes.length} rombongan belajar</div>
                   </div>
-                  ${AuthService.can('students.write') ? `
-                    <button type="button" class="tbs-btn tbs-btn-primary" id="tbs-stu-add">
-                      ${icon('plus', 16)}<span>Tambah Murid</span>
-                    </button>
-                  ` : ''}
-                </div>
+                  <div class="tbs-stu-kpi-icon" style="background:var(--tbs-primary-soft);color:var(--tbs-primary);">${icon('users', 20)}</div>
+                </button>
+                <button type="button" class="tbs-stu-kpi ${State.studentStatusFilter === 'final' ? 'is-active' : ''}" data-stu-kpi-status="final">
+                  <div>
+                    <div class="tbs-stu-kpi-label">Raport Final (${Utils.escapeHtml(sem)})</div>
+                    <div class="tbs-stu-kpi-val">${finalAll}</div>
+                    <div class="tbs-stu-kpi-sub">${pctFinalAll}% siap cetak</div>
+                  </div>
+                  <div class="tbs-stu-kpi-icon" style="background:var(--tbs-success-soft);color:var(--tbs-success);">${icon('checkCircle', 20)}</div>
+                </button>
+                <button type="button" class="tbs-stu-kpi ${State.studentStatusFilter === 'draft' ? 'is-active' : ''}" data-stu-kpi-status="draft">
+                  <div>
+                    <div class="tbs-stu-kpi-label">Dalam Draf</div>
+                    <div class="tbs-stu-kpi-val">${draftAll}</div>
+                    <div class="tbs-stu-kpi-sub">Sebagian nilai terisi</div>
+                  </div>
+                  <div class="tbs-stu-kpi-icon" style="background:var(--tbs-warning-soft);color:var(--tbs-warning);">${icon('edit', 20)}</div>
+                </button>
+                <button type="button" class="tbs-stu-kpi ${State.studentStatusFilter === 'empty' ? 'is-active' : ''}" data-stu-kpi-status="empty">
+                  <div>
+                    <div class="tbs-stu-kpi-label">Belum Diisi</div>
+                    <div class="tbs-stu-kpi-val">${emptyAll}</div>
+                    <div class="tbs-stu-kpi-sub">Menunggu pengisian</div>
+                  </div>
+                  <div class="tbs-stu-kpi-icon" style="background:#F1F3F2;color:var(--tbs-secondary);">${icon('fileText', 20)}</div>
+                </button>
               </div>
 
-              ${pageRows.length === 0 ? `
-                <div class="tbs-empty">
-                  <div class="tbs-empty-icon">${icon('users', 22)}</div>
-                  <h3>${State.students.length === 0 ? 'Belum ada data murid' : 'Murid tidak ditemukan'}</h3>
-                  <p>${State.students.length === 0 ? 'Tambahkan murid pertama untuk mulai mengisi nilai dan mencetak raport.' : 'Coba ubah kata kunci pencarian atau filter kelas.'}</p>
-                  ${State.students.length === 0 && AuthService.can('students.write') ? `<button type="button" class="tbs-btn tbs-btn-primary" id="tbs-stu-empty-add">${icon('plus', 16)} Tambah Murid</button>` : ''}
-                </div>
-              ` : `
-                <div class="tbs-table-wrap">
-                  <table class="tbs-table">
-                    <thead>
-                      <tr>
-                        <th>NIS</th>
-                        <th>Nama Murid</th>
-                        <th>Kelas</th>
-                        <th>Status (${Utils.escapeHtml(sem)})</th>
-                        <th>Rata-rata</th>
-                        <th style="text-align:right;">Aksi</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      ${pageRows.map((stu) => {
-                        const rep = State.reports[Utils.getReportKey(stu.id, sem)];
-                        const st = Utils.getReportStats(rep, State.subjects);
-                        return `
-                          <tr>
-                            <td style="color:var(--tbs-muted);white-space:nowrap;">${Utils.escapeHtml(stu.nis || '-')}</td>
-                            <td>
-                              <strong>${Utils.escapeHtml(stu.name)}</strong>
-                              ${stu.guardianName ? `<div style="font-size:11.5px;color:var(--tbs-muted);">Wali: ${Utils.escapeHtml(stu.guardianName)}</div>` : ''}
-                            </td>
-                            <td>${Utils.escapeHtml(stu.className)}</td>
-                            <td>${this.getStatusBadge(st.status, st.filled, st.total)}</td>
-                            <td>${st.avg !== null ? `<strong>${st.avg.toFixed(1)}</strong>` : '-'}</td>
-                            <td>
-                              <div class="tbs-table-actions">
-                                <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" data-stu-grade="${Utils.escapeHtml(stu.id)}" title="Input Nilai">Nilai</button>
-                                <button type="button" class="tbs-btn tbs-btn-ghost tbs-btn-icon" data-stu-print="${Utils.escapeHtml(stu.id)}" title="Pratinjau & Cetak">${icon('printer', 15)}</button>
-                                ${AuthService.can('students.write') ? `<button type="button" class="tbs-btn tbs-btn-ghost tbs-btn-icon" data-stu-edit="${Utils.escapeHtml(stu.id)}" title="Ubah data murid">${icon('edit', 15)}</button>` : ''}
-                                ${AuthService.can('students.delete') ? `<button type="button" class="tbs-btn tbs-btn-ghost tbs-btn-icon" style="color:var(--tbs-danger);" data-stu-del="${Utils.escapeHtml(stu.id)}" title="Hapus murid">${icon('trash', 15)}</button>` : ''}
-                              </div>
-                            </td>
-                          </tr>`;
-                      }).join('')}
-                    </tbody>
-                  </table>
-                </div>
-                <div class="tbs-panel-foot">
-                  <span style="font-size:12.5px;color:var(--tbs-muted);">Menampilkan ${start + 1}–${Math.min(start + State.studentPageSize, filtered.length)} dari ${filtered.length} murid</span>
-                  <div class="tbs-row-wrap">
-                    <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" id="tbs-pg-prev" ${State.studentPage <= 1 ? 'disabled' : ''}>${icon('chevronLeft', 14)} Prev</button>
-                    <span style="font-size:12.5px;font-weight:600;padding:0 6px;">${State.studentPage} / ${totalPages}</span>
-                    <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" id="tbs-pg-next" ${State.studentPage >= totalPages ? 'disabled' : ''}>Next ${icon('chevronRight', 14)}</button>
+              <section class="tbs-panel tbs-stu-panel">
+                <div class="tbs-panel-head">
+                  <div class="tbs-toolbar" style="width:100%;">
+                    <div class="tbs-toolbar-filters">
+                      <div class="tbs-search-wrap tbs-stu-search">
+                        ${icon('search', 15)}
+                        <input type="search" id="tbs-stu-search" class="tbs-input" placeholder="Cari nama, NIS, atau kelas..." value="${Utils.escapeHtml(State.studentSearch)}">
+                      </div>
+                      <select id="tbs-stu-class" class="tbs-select tbs-stu-filter-select" aria-label="Filter kelas">
+                        <option value="ALL">Semua Kelas</option>
+                        ${classes.map((c) => `<option value="${Utils.escapeHtml(c)}" ${State.studentClassFilter === c ? 'selected' : ''}>${Utils.escapeHtml(c)}</option>`).join('')}
+                      </select>
+                      <select id="tbs-stu-status" class="tbs-select tbs-stu-filter-select" aria-label="Filter status raport">
+                        <option value="ALL" ${State.studentStatusFilter === 'ALL' ? 'selected' : ''}>Semua Status</option>
+                        <option value="final" ${State.studentStatusFilter === 'final' ? 'selected' : ''}>Final</option>
+                        <option value="draft" ${State.studentStatusFilter === 'draft' ? 'selected' : ''}>Draf</option>
+                        <option value="empty" ${State.studentStatusFilter === 'empty' ? 'selected' : ''}>Belum Diisi</option>
+                      </select>
+                      ${hasFilter ? `
+                        <button type="button" class="tbs-btn tbs-btn-ghost tbs-btn-sm" id="tbs-stu-reset-filter" title="Reset pencarian & filter">
+                          ${icon('refresh', 14)}<span>Reset</span>
+                        </button>
+                      ` : ''}
+                    </div>
+                    ${AuthService.can('students.write') ? `
+                      <button type="button" class="tbs-btn tbs-btn-primary tbs-stu-add-btn" id="tbs-stu-add">
+                        ${icon('plus', 16)}<span>Tambah Murid</span>
+                      </button>
+                    ` : ''}
                   </div>
                 </div>
-              `}
-            </section>
+
+                ${pageRows.length === 0 ? `
+                  <div class="tbs-empty">
+                    <div class="tbs-empty-icon">${icon('users', 22)}</div>
+                    <h3>${State.students.length === 0 ? 'Belum ada data murid' : 'Murid tidak ditemukan'}</h3>
+                    <p>${State.students.length === 0 ? 'Tambahkan murid pertama untuk mulai mengisi nilai dan mencetak raport.' : 'Coba ubah kata kunci pencarian atau filter kelas.'}</p>
+                    ${State.students.length === 0 && AuthService.can('students.write') ? `<button type="button" class="tbs-btn tbs-btn-primary" id="tbs-stu-empty-add">${icon('plus', 16)} Tambah Murid</button>` : ''}
+                  </div>
+                ` : `
+                  <div class="tbs-table-wrap">
+                    <table class="tbs-table tbs-stu-table">
+                      <thead>
+                        <tr>
+                          <th>NIS</th>
+                          <th>Nama Murid</th>
+                          <th>Kelas</th>
+                          <th>Status (${Utils.escapeHtml(sem)})</th>
+                          <th>Rata-rata</th>
+                          <th style="text-align:right;">Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${pageRows.map((stu) => {
+                          const st = statsByStuId[stu.id];
+                          const avgHtml = st.avg !== null
+                            ? `<span class="tbs-avg-pill ${st.avg >= kkm ? 'is-pass' : 'is-low'}">${st.avg.toFixed(1)}</span>`
+                            : `<span style="color:var(--tbs-subtle);font-weight:500;">—</span>`;
+                          return `
+                            <tr>
+                              <td style="white-space:nowrap;">${stu.nis ? `<span class="tbs-nis-tag">${Utils.escapeHtml(stu.nis)}</span>` : `<span style="color:var(--tbs-subtle);">—</span>`}</td>
+                              <td>
+                                <div class="tbs-stu-name-cell">
+                                  <div class="tbs-stu-avatar">${Utils.escapeHtml(Utils.getInitials(stu.name))}</div>
+                                  <div style="min-width:0;">
+                                    <div class="tbs-stu-name-main">${Utils.escapeHtml(stu.name)}</div>
+                                    ${stu.guardianName ? `<div class="tbs-stu-name-sub">Wali: ${Utils.escapeHtml(stu.guardianName)}</div>` : ''}
+                                  </div>
+                                </div>
+                              </td>
+                              <td><span class="tbs-class-pill">${Utils.escapeHtml(stu.className)}</span></td>
+                              <td>${this.getStatusBadge(st.status, st.filled, st.total)}</td>
+                              <td>${avgHtml}</td>
+                              <td>
+                                <div class="tbs-table-actions">
+                                  <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm tbs-stu-grade-btn" data-stu-grade="${Utils.escapeHtml(stu.id)}" title="Input Nilai">${icon('fileText', 13)}<span>Nilai</span></button>
+                                  <button type="button" class="tbs-btn tbs-btn-ghost tbs-btn-icon tbs-act-icon" data-stu-print="${Utils.escapeHtml(stu.id)}" title="Pratinjau &amp; Cetak">${icon('printer', 15)}</button>
+                                  ${AuthService.can('students.write') ? `<button type="button" class="tbs-btn tbs-btn-ghost tbs-btn-icon tbs-act-icon" data-stu-edit="${Utils.escapeHtml(stu.id)}" title="Ubah data murid">${icon('edit', 15)}</button>` : ''}
+                                  ${AuthService.can('students.delete') ? `<button type="button" class="tbs-btn tbs-btn-ghost tbs-btn-icon tbs-act-icon is-danger" data-stu-del="${Utils.escapeHtml(stu.id)}" title="Hapus murid">${icon('trash', 15)}</button>` : ''}
+                                </div>
+                              </td>
+                            </tr>`;
+                        }).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="tbs-panel-foot">
+                    <span style="font-size:12.5px;color:var(--tbs-muted);">Menampilkan <strong>${start + 1}–${Math.min(start + State.studentPageSize, filtered.length)}</strong> dari <strong>${filtered.length}</strong> murid${hasFilter && filtered.length !== totalAll ? ` (total ${totalAll})` : ''}</span>
+                    <div class="tbs-row-wrap">
+                      <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" id="tbs-pg-prev" ${State.studentPage <= 1 ? 'disabled' : ''}>${icon('chevronLeft', 14)} Prev</button>
+                      <span class="tbs-stu-pg-pill">${State.studentPage} / ${totalPages}</span>
+                      <button type="button" class="tbs-btn tbs-btn-secondary tbs-btn-sm" id="tbs-pg-next" ${State.studentPage >= totalPages ? 'disabled' : ''}>Next ${icon('chevronRight', 14)}</button>
+                    </div>
+                  </div>
+                `}
+              </section>
+            </div>
           `;
+
+          container.querySelectorAll('[data-stu-kpi-status]').forEach((card) => {
+            card.addEventListener('click', () => {
+              const target = card.getAttribute('data-stu-kpi-status');
+              State.studentStatusFilter = (target !== 'ALL' && State.studentStatusFilter === target) ? 'ALL' : target;
+              State.studentPage = 1;
+              this.renderStudents(container);
+            });
+          });
+
+          const resetFilterBtn = document.getElementById('tbs-stu-reset-filter');
+          if (resetFilterBtn) {
+            resetFilterBtn.addEventListener('click', () => {
+              State.studentSearch = '';
+              State.studentClassFilter = 'ALL';
+              State.studentStatusFilter = 'ALL';
+              State.studentPage = 1;
+              this.renderStudents(container);
+            });
+          }
 
           const onSearch = Utils.debounce((val) => {
             State.studentSearch = val;
@@ -8759,13 +9169,10 @@
          12. APP CONTROLLER & INITIALIZATION
          ============================================================ */
       const App = {
-        async loadBootstrap() {
-          const res = await API.request('getBootstrap');
-          if (!res.success || !res.data) {
-            throw new Error(res.message || 'Gagal memuat data aplikasi.');
-          }
-          State.settings = { ...Utils.deepClone(DEFAULT_SETTINGS), ...(res.data.settings || {}) };
-          if (!Array.isArray(res.data.settings && res.data.settings.coachList)) {
+        applyBootstrap(data) {
+          if (!data) return;
+          State.settings = { ...Utils.deepClone(DEFAULT_SETTINGS), ...(data.settings || {}) };
+          if (!Array.isArray(data.settings && data.settings.coachList)) {
             State.settings.coachList = Utils.getCoachList(State.settings);
           }
           if (typeof State.settings.topSpaceCm !== 'number' || Number.isNaN(State.settings.topSpaceCm)) {
@@ -8774,18 +9181,27 @@
           if (!State.settings.paperSize) {
             State.settings.paperSize = 'CUSTOM_215_310';
           }
-          State.subjects = Array.isArray(res.data.subjects) ? res.data.subjects.sort((a, b) => a.order - b.order) : [];
-          State.students = Array.isArray(res.data.students) ? res.data.students : [];
-          State.templates = Array.isArray(res.data.templates) ? res.data.templates : [];
-          State.reports = res.data.reports || {};
-          State.archives = Array.isArray(res.data.archives) ? res.data.archives : [];
-          State.users = Array.isArray(res.data.users) ? res.data.users : [];
+          State.subjects = Array.isArray(data.subjects) ? data.subjects.slice().sort((a, b) => a.order - b.order) : [];
+          State.students = Array.isArray(data.students) ? data.students : [];
+          State.templates = Array.isArray(data.templates) ? data.templates : [];
+          State.reports = data.reports || {};
+          State.archives = Array.isArray(data.archives) ? data.archives : [];
+          State.users = Array.isArray(data.users) ? data.users : [];
           State.gradeSemester = State.settings.activeSemester;
           State.printSemester = State.settings.activeSemester;
           State.portalSemester = State.settings.activeSemester;
           if (!State.printStudentId && State.students[0]) State.printStudentId = State.students[0].id;
           if (!State.gradeStudentId && State.students[0]) State.gradeStudentId = State.students[0].id;
           ReportPaper.updatePageSizeStyle();
+          BootCache.save(State.user, data);
+        },
+
+        async loadBootstrap() {
+          const res = await API.request('getBootstrap');
+          if (!res.success || !res.data) {
+            throw new Error(res.message || 'Gagal memuat data aplikasi.');
+          }
+          this.applyBootstrap(res.data);
         },
 
         async saveSettingsPatch(patch) {
@@ -8835,9 +9251,9 @@
         },
 
         async logout() {
-          const doLogout = async () => {
+          const doLogout = () => {
             try {
-              await API.request('logout');
+              API.request('logout', {}, { keepalive: true }).catch(() => {});
             } catch (_) {}
             AuthService.clearSession();
             State.gradeDraft = null;
@@ -8856,14 +9272,14 @@
             });
             return;
           }
-          await doLogout();
+          doLogout();
         },
 
         autoLogoutIdle() {
           if (!State.user || !State.token) return;
           Modal.close();
           try {
-            API.request('logout').catch(() => {});
+            API.request('logout', {}, { keepalive: true }).catch(() => {});
           } catch (_) {}
           AuthService.clearSession();
           State.gradeDraft = null;
@@ -8945,14 +9361,33 @@
           if (restored === 'expired_idle') {
             Toast.show('Sesi berakhir otomatis karena tidak ada aktivitas selama 10 menit.', 'warning', 5000);
           } else if (restored === true) {
+            if (State.user.role === ROLES.WALI) {
+              State.route = 'portal';
+            } else if (!State.route || State.route === 'portal') {
+              State.route = 'dashboard';
+            }
+            const cachedBoot = BootCache.load(State.user);
+            if (cachedBoot) {
+              this.applyBootstrap(cachedBoot);
+              ActivityMonitor.start();
+              this.render();
+              this.loadBootstrap()
+                .then(() => {
+                  if (State.user && State.token && !State.gradeDirty && !document.getElementById('tbs-modal-backdrop')) {
+                    this.render();
+                  }
+                })
+                .catch((err) => {
+                  if (err && err.isAuthError) {
+                    AuthService.clearSession();
+                    this.render();
+                  }
+                });
+              return;
+            }
             try {
               Loader.show('Memuat data raport...');
               await this.loadBootstrap();
-              if (State.user.role === ROLES.WALI) {
-                State.route = 'portal';
-              } else if (!State.route || State.route === 'portal') {
-                State.route = 'dashboard';
-              }
               ActivityMonitor.start();
             } catch (err) {
               if (err && err.isAuthError) {
